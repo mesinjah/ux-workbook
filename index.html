@@ -148,7 +148,7 @@ button.danger{color:var(--ui-discover)}
 #backup:empty{display:none}
 #backup.warn{margin-inline:-10px;padding:8px 10px;border-radius:8px;background:var(--warnbg);color:var(--warn);font-weight:500}
 .raillinks{display:grid;justify-items:start;margin-top:12px}
-.raillinks button{background:none;border-color:transparent;color:var(--link);font-weight:500}
+.raillinks button{text-align:left;background:none;border-color:transparent;color:var(--link);font-weight:500}
 
 /* ---------- The sheet: one page per stage ---------- */
 #sheet{min-width:0}
@@ -336,6 +336,17 @@ dd{margin:0;color:var(--muted)}
 #preview blockquote{margin:6px 0 0;color:var(--muted);font-size:13.5px}
 #csraw{width:100%;font-size:13.5px}
 
+#folderdlg{max-width:min(640px,92vw);max-height:92vh;padding:22px 28px 24px}
+#folderdlg h3{margin-top:14px}
+#folderdlg p{margin-top:8px}
+#folderdlg ul{margin:8px 0 0;padding-left:20px}
+#folderdlg li{margin-top:2px}
+#folderdlg dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:8px 0 0;font-size:14px;line-height:1.5}
+#folderdlg dt{margin:0}
+#folderdlg .note{margin-top:12px}
+#folderdlg b{white-space:nowrap}
+#folderdlg .bar{margin-top:14px}
+
 /* ---------- Final presentation ---------- */
 #deck{position:fixed;inset:0;z-index:100;overflow:hidden;background:#0D0E16}
 .stage{position:absolute;left:50%;top:50%;width:1280px;height:720px}
@@ -366,6 +377,14 @@ dd{margin:0;color:var(--muted)}
   #top{gap:6px;padding:8px 16px}
   #top button{padding:6px 11px}
   #projects{max-width:210px;margin-left:-6px}
+}
+/* Narrower windows: the save status moves under the project name, so the buttons have room */
+@media screen and (max-width:1180px){#folder span{display:none}}
+@media screen and (min-width:1024px) and (max-width:1519px){
+  #top{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-columns:max-content;grid-auto-flow:column;grid-template-rows:auto auto;align-content:center;row-gap:0;padding-block:6px}
+  #top>*{grid-row:1/span 2}
+  #top>#projects{grid-row:1;justify-self:start;max-width:100%;min-height:28px;padding-block:2px}
+  #top>#savestate{grid-row:2;margin-left:32px;line-height:1.4}
 }
 @media screen and (max-width:1023px){
   #top{flex-wrap:wrap}
@@ -463,6 +482,7 @@ dd{margin:0;color:var(--muted)}
   <span class="sep" aria-hidden="true"></span>
   <button type="button" id="openfile">Open file</button>
   <button type="button" id="tofile">Save to file</button>
+  <button type="button" id="folder" title="Save project folder">Save <span>project </span>folder</button>
   <span class="sep" aria-hidden="true"></span>
   <button type="button" id="cs">Case study</button>
   <button type="button" id="exportbtn" class="primary" popovertarget="exportmenu">Export</button>
@@ -475,6 +495,7 @@ dd{margin:0;color:var(--muted)}
   <hr>
   <button type="button" id="exp">Export project<small>Backup file of this project only</small></button>
   <button type="button" id="all">Export all projects<small>Backup file of everything</small></button>
+  <button type="button" id="where" hidden>Change project folder location<small></small></button>
 </div>
 
 <nav id="map" aria-label="Double diamond"><div id="tabs" role="tablist" aria-label="Stages"></div></nav>
@@ -487,6 +508,7 @@ dd{margin:0;color:var(--muted)}
     <div class="raillinks">
       <button type="button" id="figmabtn" aria-haspopup="dialog"><span id="count">Figma files (0)</span></button>
       <button type="button" id="viewall">View all stages</button>
+      <button type="button" id="folderhelp" hidden>How your project folder is organised</button>
     </div>
   </aside>
   <div id="sheet">
@@ -514,6 +536,31 @@ dd{margin:0;color:var(--muted)}
   <div id="files"></div>
   <div class="bar"><button type="button" id="setup">Figma setup</button></div>
   <div id="plan" hidden><textarea id="pages" rows="10" aria-label="Suggested Figma pages"></textarea><div class="bar"><button type="button" id="copyplan">Copy page structure</button></div></div>
+</dialog>
+<dialog id="folderdlg" aria-labelledby="foh">
+  <div class="dhead"><h2 id="foh">How your project folder is organised</h2><form method="dialog"><button class="quiet">Close</button></form></div>
+  <p>Save project folder keeps one folder per project, named like <b>project-name_2026-12</b> (the month you first saved it). Click it again after changes.</p>
+  <p id="folderhow"></p>
+  <h3>Naming rules</h3>
+  <ul>
+    <li>Numbered stage folders, 00_admin to 05_case-study, so they stay in order.</li>
+    <li>Dates are written YYYY-MM-DD, such as 2026-08-10.</li>
+    <li>Names are lowercase-with-hyphens, with no spaces or special characters.</li>
+    <li>Versions of your own files end in _v01, _v02, such as home-page_v02.fig.</li>
+    <li>Participant codes only, never names, such as P1-interview.m4a.</li>
+  </ul>
+  <h3>What goes where</h3>
+  <dl>
+    <dt>00_admin</dt><dd>Project brief and sign-offs, with consent (private)</dd>
+    <dt>01_discover</dt><dd>research-plan, interviews, interviews/recordings (private), analytics, competitors</dd>
+    <dt>02_define</dt><dd>synthesis, personas, journey-maps</dd>
+    <dt>03_develop</dt><dd>ideas, user-flows, wireframes-prototypes, usability-testing</dd>
+    <dt>04_deliver</dt><dd>final-designs, handoff, results</dd>
+    <dt>05_case-study</dt><dd>Your case study draft</dd>
+    <dt>_workbook</dt><dd>Copies you can load again with Open file</dd>
+  </dl>
+  <p class="note">The workbook never deletes or replaces files you add. If you edit one of its files, it keeps your version as a copy before updating it. It never puts recordings in the folder.</p>
+  <div class="bar"><button type="button" id="where2">Change project folder location</button></div>
 </dialog>
 <dialog id="glossary" aria-labelledby="gh"><div class="dhead"><h2 id="gh">Glossary</h2><form method="dialog"><button class="quiet">Close glossary</button></form></div><dl></dl></dialog>
 <dialog id="case" aria-labelledby="ch"><h2 id="ch">Case study</h2><p class="note">Built from what you’ve written. Check you have permission to share client details before publishing.</p><p class="note warn" id="nonum"></p><div class="bar"><label class="check"><input type="checkbox" id="csrec"> Include recording details</label></div><div class="bar"><button type="button" id="csmd" class="primary">Export Markdown</button><button type="button" id="cscopy">Copy Markdown</button><button type="button" id="csrich">Copy as formatted text</button><button type="button" id="csclose">Close</button></div><div id="preview"></div><details><summary>Show Markdown</summary><textarea id="csraw" readonly rows="10" aria-label="Case study Markdown"></textarea></details></dialog>
@@ -1162,7 +1209,7 @@ function recording(el,card,n){
 
 /* ---------- Guide mode, glossary, tips ---------- */
 function applyGuide(){
-  const on=!!cur.guide;form.classList.toggle("noguide",!on);$("guide").checked=on;$("welcome").hidden=!(on&&cur.intro);
+  const on=!!cur.guide;form.classList.toggle("noguide",!on);$("guide").checked=on;$("welcome").hidden=!(on&&cur.intro);$("folderhelp").hidden=!on;
   form.querySelectorAll("input[data-k],textarea[data-k]").forEach(e=>{
     if(e.type=="checkbox"||e.type=="date")return;
     const k=e.dataset.k,m=k.match(/^(.*)_(\d)$/),key=m&&H[m[1]]?m[1]:k;
@@ -1270,7 +1317,7 @@ $("copyplan").onclick=e=>copy($("pages").value,e.target);
 
 /* ---------- Export menu, case study, backups ---------- */
 const menu=$("exportmenu"),shut=()=>{if(menu.matches(":popover-open"))menu.hidePopover()};
-menu.addEventListener("beforetoggle",e=>{if(e.newState!="open")return;const r=$("exportbtn").getBoundingClientRect();menu.style.top=r.bottom+scrollY+6+"px";menu.style.right=Math.max(8,document.documentElement.clientWidth-r.right)+"px"});
+menu.addEventListener("beforetoggle",e=>{if(e.newState!="open")return;$("where").querySelector("small").textContent=parentDir?`Now: ${parentDir.name}`:"Choose where your project folders go";const r=$("exportbtn").getBoundingClientRect();menu.style.top=r.bottom+scrollY+6+"px";menu.style.right=Math.max(8,document.documentElement.clientWidth-r.right)+"px"});
 menu.addEventListener("toggle",e=>{if(e.newState=="open")menu.querySelector("button").focus()});
 addEventListener("resize",shut);
 $("mdx").onclick=e=>saveMd(toMd(project()),"",e.currentTarget.querySelector("span"));
@@ -1369,10 +1416,388 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&linked)wri
 addEventListener("storage",e=>{if(e.key!=KEY||!e.newValue)return;try{projects=JSON.parse(e.newValue)}catch(x){return}show(projects[cur.id]||pick())});
 async function ready(){
   if(firstRun)$("first").showModal();
+  if(window.showDirectoryPicker)idb("readonly",s=>s.get("parent")).then(h=>{if(h)parentDir=h}).catch(()=>{});
   idb("readonly",s=>s.get("file")).then(async h=>{if(!h)return;handle=h;linked=await h.queryPermission({mode:"readwrite"})=="granted";label(linked?"Auto-saving to file ✓":"Reconnect file");status()}).catch(()=>{});
   let ok=false;try{ok=await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){}
   if(!ok)notice("Your browser didn’t agree to keep this data permanently, so it could clear it. Use Save to file to keep a copy.");
 }
+
+/* ---------- Project folder: real folders in Chrome and Edge, one .zip elsewhere ---------- */
+// Every folder is created, even when it's empty
+const DIRS=["00_admin","00_admin/consent","01_discover","01_discover/research-plan","01_discover/interviews","01_discover/interviews/recordings","01_discover/analytics","01_discover/competitors","02_define","02_define/synthesis","02_define/personas","02_define/journey-maps","03_develop","03_develop/ideas","03_develop/user-flows","03_develop/wireframes-prototypes","03_develop/usability-testing","04_deliver","04_deliver/final-designs","04_deliver/handoff","04_deliver/results","05_case-study","_workbook","_workbook/backups"];
+// One Markdown file per section: [file, heading, the answers that go in it]
+const SECTIONS=[
+  ["00_admin/project-brief","Project brief","brief_name brief_client brief_role brief_team brief_when define_limits brief_budget brief_stake brief_ask brief_goal define_success"],
+  ["00_admin/consent/consent-and-privacy","Consent and privacy","consent_told consent_record consent_data consent_stop plan_culture"],
+  ["01_discover/stage-board","Stage board","fig_discover"],
+  ["01_discover/research-plan/research-plan","Research plan","discover_0 discover_questions discover_methods plan_why plan_when plan_who plan_num plan_where plan_incentive plan_screener"],
+  ["01_discover/interviews/interview-guide","Interview guide","guide_intro guide_warm guide_main guide_wrap"],
+  ["01_discover/other-discovery-work","Other discovery work","discover_assume discover_people"],
+  ["01_discover/stakeholders","Stakeholder map","discover_map"],
+  ["01_discover/competitors/competitors","Competitor and comparator review","discover_comp"],
+  ["01_discover/raw-findings","Raw findings","discover_findings discover_pains"],
+  ["02_define/synthesis/affinity-map","Affinity map","define_themes fig_affinity fig_define"],
+  ["02_define/synthesis/key-insights","Key insights","define_insights"],
+  ["02_define/synthesis/problem-and-how-might-we","Problem and How might we","define_2 define_3 define_hmw"],
+  ["02_define/synthesis/design-principles","Design principles","define_principles"],
+  ["02_define/personas/personas","Who it’s for","define_persona"],
+  ["02_define/journey-maps/current-state-journey-map","Current-state journey map","define_journey fig_journey"],
+  ["03_develop/ideas/ideas","Ideas and concepts","develop_ideas develop_rank develop_2 fig_develop"],
+  ["03_develop/decision-log","Decision log","develop_log"],
+  ["03_develop/user-flows/user-flows","User flows","develop_flow fig_flows"],
+  ["03_develop/wireframes-prototypes/wireframes-and-prototypes","Wireframes and prototypes","develop_proto fig_proto fig_wire"],
+  ["03_develop/usability-testing/usability-testing","Usability testing","develop_tasks deliver_plan deliver_results deliver_changes"],
+  ["04_deliver/final-designs/final-solution","Final solution","deliver_solution fig_deliver fig_system"],
+  ["04_deliver/final-designs/accessibility-check","Accessibility check (WCAG 2.2 AA)","a11y_contrast a11y_focus a11y_labels a11y_target a11y_notes"],
+  ["04_deliver/handoff/handoff","Handoff","deliver_handoff fig_handoff"],
+  ["04_deliver/results/launch-results","Launch results","deliver_4 deliver_launch"],
+  ["04_deliver/results/reflection","Reflection","deliver_next deliver_reflect"]
+];
+const PRIVATE="Private. Use participant codes in file names (e.g. P1-interview.m4a). Never share this folder.";
+const MANIFEST="_workbook/manifest.json",LATEST="_workbook/project_latest.json",KEEP=20;
+const BACKUP=/^_workbook\/backups\/project_(\d{4}-\d\d-\d\d_\d{4})(?:-(\d+))?\.json$/;
+
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const stamp=d=>`${ymd(d)}_${pad(d.getHours())}${pad(d.getMinutes())}`;
+const one=s=>s.replace(/\s*\n\s*/g," ");
+const slug=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g,"").replace(/&/g," and ")
+  .replace(/ø/g,"o").replace(/ß/g,"ss").replace(/æ/g,"ae").replace(/œ/g,"oe").replace(/[đð]/g,"d").replace(/ł/g,"l").replace(/þ/g,"th")
+  .replace(/[^a-z0-9]+/g,"-").slice(0,60).replace(/^-+|-+$/g,"")||"untitled-project";
+
+// A short fingerprint of a file's text, to see whether it has changed since the workbook wrote it
+const check=s=>{let a=0x811c9dc5,b=0x1000193;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,0x1000193);b=Math.imul(b^c,0x5bd1e995)}return (a>>>0).toString(36)+"-"+(b>>>0).toString(36)};
+// A hidden last line marks each text file as the workbook's, so it never mistakes yours for its own
+const MARK=/\n<!-- Written by the Double Diamond workbook \(([\w-]+), ([a-z0-9-]+)\) -->\n?$/;
+const sign=(text,id)=>`${text}\n<!-- Written by the Double Diamond workbook (${id}, ${check(text)}) -->\n`;
+function mark(file){const s=file.replace(/\r\n/g,"\n"),m=MARK.exec(s);return m&&{id:m[1],was:m[2],now:check(s.slice(0,m.index))}}
+
+function urls(v){
+  const text=[].concat(v||"").map(x=>typeof x=="string"?x:Object.values(x).join(" ")).join(" ");
+  return (text.match(/https?:\/\/[^\s<>"'`“”‘’\\]+/g)||[]).map(u=>{
+    for(;;){let t=u.replace(/[.,;:!?\]}]+$/,"");if(t.endsWith(")")&&t.split(")").length>t.split("(").length)t=t.slice(0,-1);if(t==u)return u;u=t}
+  });
+}
+function linkText(u,where){
+  const f=figma(u),href=u.replace(/\(/g,"%28").replace(/\)/g,"%29");
+  return `${f?`[${f.label}: ${f.name.replace(/[\[\]]/g," ")}](${href})`:`<${href}>`} (${where})`;
+}
+
+/* What goes in the files */
+function sectionBlocks(fields,title){
+  const out=[];
+  fields.forEach(k=>{
+    const f=find(k),type=f[0];
+    if(type=="c")return out.push(["li",(val(k)?"Checked: ":"Not checked: ")+f[2]]);
+    const v=type=="r"?"":type=="s"?sentence(k):val(k),g=type=="f"&&figma(v);
+    const body=type=="r"?rowLines(k).map(x=>["li",x]):v?[g?["link",g.label,g.url]:["p",v]]:[];
+    if(!body.length)return;
+    if(fields.length>1&&(out.length||f[2]!=title))out.push(["h2",f[2]]);
+    out.push(...body);
+  });
+  return out;
+}
+function signoffs(){
+  return S.slice(1).flatMap(g=>{
+    const id=`ck_${g.id}_`,who=val(id+"who"),date=val(id+"when"),open=val(id+"open");
+    return [["h2",g.name+" checkpoint"],...g.ck.map((q,j)=>["li",(val(id+j)?"Checked: ":"Not checked: ")+q]),
+      ["p",(passed(cur.fields,g)?"Signed off.":"Not signed off yet.")+(who||date?` Agreed by: ${who||"not recorded"}${date?", "+fmt(date):""}`:"")],
+      ...(open?[["p","Open questions: "+open]]:[])];
+  });
+}
+// One file per interview: P1_2026-08-10_notes.md
+function interviewFiles(project){
+  const cols=find("int_log")[3].split("|"),used=new Set(),odd=[];
+  const list=rows("int_log").map((r,i)=>{
+    if(!Object.values(r).some(x=>(x||"").trim()))return null;
+    const got=j=>(r[j]||"").trim();
+    // a code with no number could be a name, so it stays out of the file name
+    const code=got(0),ok=code.length<=12&&/\d/.test(code)&&/^[\w -]+$/.test(code);
+    const who=ok?code.replace(/[ _]+/g,"-"):`participant-${i+1}`,date=/^\d{4}-\d\d-\d\d$/.test(got(1))?got(1):"undated";
+    let name=`${who}_${date}_notes`;
+    for(let n=2;used.has(name.toLowerCase());n++)name=`${who}_${date}_notes-${n}`;
+    used.add(name.toLowerCase());
+    if(code&&!ok)odd.push(name+".md");
+    const blocks=[["h1","Interview "+(ok?code:i+1)],["p","Project: "+project],
+      ...[0,1,2,3,4].filter(got).map(j=>["li",`${cols[j]}: ${one(fmt(got(j)))}`]),
+      ...[5,6,7,8,9].filter(got).flatMap(j=>[["h2",cols[j]],["p",got(j)]])];
+    const link=got(10),file=r[11],notes=notesOf(r);
+    if(link||file)blocks.push(["h2","Recording"],
+      ...(link?[["li",`${cols[10]}: ${one(link)}`]]:[]),
+      ...(file?[["li",`Recording file: ${file} (${r[13]}, length ${r[12]||"unknown"}). The recording itself is not in this folder.`]]:[]));
+    if(notes.length)blocks.push(["h2","Timestamped notes"],...notes.map(([t,x,q])=>["li",`${clock(t)} ${one(String(x||""))}${q?" (key quote)":""}`]));
+    return {path:`01_discover/interviews/${name}.md`,blocks,row:r,code:ok?code:`Interview ${i+1}`};
+  }).filter(Boolean);
+  return {list,odd};
+}
+function everyLink(){
+  const seen=new Map(),add=(v,where,kind)=>urls(v).forEach(u=>{
+    if(seen.has(u))return;const f=figma(u);
+    seen.set(u,{where,kind:kind||(f?f.label=="Prototype"?"Prototypes":"Figma":"Other links")});
+  });
+  rows("int_log").forEach((r,i)=>add(r[10],r[0]||`Interview ${i+1}`,"Recordings"));
+  S.forEach(g=>{
+    g.f.filter(f=>f[0]!="h").forEach(f=>subs(f).forEach(k=>add(cur.fields[k],f[2],f[1]=="develop_proto"||f[1]=="fig_proto"?"Prototypes":"")));
+    if(g.ck)add(cur.fields[`ck_${g.id}_open`],g.name+" open questions");
+  });
+  return [...seen].map(([url,x])=>({url,...x}));
+}
+const GUIDE=["- `00_admin` project brief and sign-offs, with `consent` (private)",
+  "- `01_discover` research plan, interviews (`recordings` is private), analytics, competitors",
+  "- `02_define` synthesis, personas, journey maps",
+  "- `03_develop` ideas, user flows, wireframes and prototypes, usability testing",
+  "- `04_deliver` final designs, handoff, results",
+  "- `05_case-study` case study draft",
+  "- `_workbook` copies the workbook can open again: use Open file on `project_latest.json`"].join("\n");
+function readme(name){
+  const f=cur.fields,now=S.slice(1).find(g=>!passed(f,g)),set=k=>one(val(k))||"not set",links=everyLink();
+  const signed=g=>{const who=one(val(`ck_${g.id}_who`)),date=val(`ck_${g.id}_when`);return passed(f,g)?["Yes",who&&"by "+who,date].filter(Boolean).join(", "):"Not yet"};
+  return [`# ${name}`,
+    [`- Client: ${set("brief_client")}`,`- My role: ${set("brief_role")}`,`- Dates: ${set("brief_when")}`,`- Current stage: ${now?now.name:"all stages signed off"}`,`- Progress: ${pct(f,ALL)}% filled in`,`- Last edited: ${cur.saved?ymd(new Date(cur.saved)):"not yet"}`].join("\n"),
+    "## Progress by stage",
+    ["| Stage | Filled in | Signed off |","| --- | --- | --- |",...S.slice(1).map(g=>`| ${g.name} | ${pct(f,keys(g))}% | ${signed(g).replace(/\|/g,"/")} |`)].join("\n"),
+    "## Links",
+    ["Figma","Prototypes","Recordings","Other links"].flatMap(k=>{const l=links.filter(x=>x.kind==k);return l.length?[`### ${k}\n\n${l.map(x=>"- "+linkText(x.url,x.where)).join("\n")}`]:[]}).join("\n\n")||"No links yet.",
+    "## Folders",GUIDE,
+    "Naming: numbered stage folders, YYYY-MM-DD dates, lowercase-with-hyphens, _v01 versions, participant codes only.",
+    "Saving again updates only the files the workbook wrote. Your own files are left alone. If you edit one of the workbook’s files, your version is kept as a copy before it’s updated."
+  ].join("\n\n")+"\n";
+}
+// Built from the answers at the moment you click, before any waiting
+function folderFiles(){
+  const p=cur,name=val("brief_name")||"Untitled project",files=[],links={};
+  const add=(path,blocks)=>files.push({path,text:sign(toMd(blocks)+"\n",p.id)});
+  const page=(path,title,body)=>add(path,[["h1",title],["p","Project: "+name],...(body.length?body:[["p","Nothing written yet."]])]);
+  const note=(dir,v,where)=>urls(v).forEach(u=>{const m=links[dir]||(links[dir]=new Map());if(!m.has(u))m.set(u,where)});
+  files.push({path:"README.md",text:sign(readme(name),p.id)});
+  SECTIONS.forEach(([path,title,list])=>{
+    const fields=list.split(" "),dir=path.slice(0,path.lastIndexOf("/"));
+    page(path+".md",title,sectionBlocks(fields,title));
+    fields.forEach(k=>{const f=find(k);subs(f).forEach(x=>note(dir,p.fields[x],f[2]))});
+  });
+  page("00_admin/sign-offs.md","Sign-offs",signoffs());
+  S.slice(1).forEach(g=>note("00_admin",p.fields[`ck_${g.id}_open`],g.name+" open questions"));
+  const {list,odd}=interviewFiles(name);
+  list.forEach(({path,blocks,row,code})=>{
+    add(path,blocks);
+    note("01_discover/interviews",row[10],code+" recording or notes");
+    note("01_discover/interviews",[row],code+" notes");
+  });
+  const study=caseStudy(); // includes recording details only if you ticked the box
+  add("05_case-study/case-study.md",study.length>1?study:[...study,["p","Nothing written yet."]]);
+  study.forEach(([,text,url])=>note("05_case-study",url||text,url?text:"Case study"));
+  Object.entries(links).forEach(([dir,m])=>add(dir+"/links.md",[["h1","Links"],["p","Project: "+name],...[...m].map(([u,where])=>["li",linkText(u,where)])]));
+  ["00_admin/consent","01_discover/interviews/recordings"].forEach(d=>files.push({path:d+"/README.txt",text:PRIVATE+"\n",once:true}));
+  const data=JSON.stringify({app:"double-diamond",projects:[{id:p.id,fields:p.fields,saved:p.saved,guide:p.guide,tab:p.tab}]},null,2);
+  files.push({path:LATEST,text:data});
+  return {p,name,files,data,snap:JSON.parse(data).projects[0],odd};
+}
+
+/* Writing real folders */
+// The text of a file: null if it isn't there, false if a folder has that name
+async function textOf(dir,name){
+  try{return await (await (await dir.getFileHandle(name)).getFile()).text()}
+  catch(e){if(e.name=="NotFoundError")return null;if(e.name=="TypeMismatchError")return false;throw e}
+}
+// Which project a folder belongs to, if the workbook made it
+async function ownerId(dir){
+  try{return JSON.parse(await textOf(await dir.getDirectoryHandle("_workbook"),"manifest.json")).id||null}catch(e){return null}
+}
+const FOLDERS="dd-folders"; // which folder each project uses, kept apart from your answers
+const folderNames=()=>{try{return JSON.parse(localStorage.getItem(FOLDERS))||{}}catch(e){return {}}};
+const remember=(id,name)=>{try{localStorage.setItem(FOLDERS,JSON.stringify({...folderNames(),[id]:name}))}catch(e){}};
+const folderName=p=>folderNames()[p.id]||`${slug(p.fields.brief_name)}_${ymd(new Date()).slice(0,7)}`;
+async function projectDir(parent,p){
+  const known=folderNames()[p.id];
+  const look=async name=>{try{return await parent.getDirectoryHandle(name)}catch(e){if(e.name=="TypeMismatchError")return false;if(e.name=="NotFoundError")return null;throw e}};
+  if(known){const d=await look(known);if(d&&await ownerId(d)==p.id)return [d,known]}
+  // you may have renamed it, or saved it from another computer: look for this project inside
+  for await(const d of parent.values())if(d.kind=="directory"&&await ownerId(d)==p.id){remember(p.id,d.name);return [d,d.name]}
+  const base=folderName(p);
+  for(let n=1;;n++){
+    const name=n>1?`${base}-${n}`:base,d=await look(name);
+    if(d===false)continue;
+    if(d){const id=await ownerId(d);if(id&&id!=p.id)continue}
+    remember(p.id,name);
+    return [d||await parent.getDirectoryHandle(name,{create:true}),name];
+  }
+}
+// "" means not the workbook's file, "clean" as it wrote it, "edited" changed since
+function owner(path,text,id,was){
+  if(path.endsWith(".json")){try{if(JSON.parse(text).projects[0].id!=id)return ""}catch(e){return ""}return was&&was!=check(text)?"edited":"clean"}
+  const m=mark(text);return !m||m.id!=id?"":m.was==m.now?"clean":"edited";
+}
+const answersOf=text=>{try{return canon(JSON.parse(text).projects[0].fields)}catch(e){return null}};
+async function newerCopy(root,snap){
+  try{
+    const q=JSON.parse(await textOf(await root.getDirectoryHandle("_workbook"),"project_latest.json")).projects[0];
+    return q.id==snap.id&&(q.saved||0)>(snap.saved||0)&&canon(q.fields)!=canon(snap.fields)?q.saved:0;
+  }catch(e){return 0}
+}
+// Writes only the workbook's own files. Yours are never replaced or removed.
+async function writeFolder(root,out){
+  const id=out.p.id,dirs={"":root},done={written:0,kept:[],beside:[],removed:0,failed:[]};
+  const split=path=>{const i=path.lastIndexOf("/");return [path.slice(0,Math.max(0,i)),path.slice(i+1)]};
+  for(const d of DIRS){
+    const [up,n]=split(d);if(!dirs[up])continue;
+    try{dirs[d]=await dirs[up].getDirectoryHandle(n,{create:true})}catch(e){if(e.name!="TypeMismatchError")throw e;done.failed.push(d+"/")}
+  }
+  const here=path=>!!dirs[split(path)[0]];
+  const read=path=>{const [d,n]=split(path);return textOf(dirs[d],n)};
+  const write=async(path,text)=>{const [d,n]=split(path),w=await (await dirs[d].getFileHandle(n,{create:true})).createWritable();await w.write(text);await w.close()};
+  const remove=path=>{const [d,n]=split(path);return dirs[d].removeEntry(n)};
+  const short=path=>path.slice(path.lastIndexOf("/")+1);
+  const named=(path,tag,n)=>path.replace(/(\.\w+)$/,`${tag}${n>1?"-"+n:""}$1`);
+  const unused=async(path,tag)=>{for(let n=1;;n++){const s=named(path,tag,n);if(await read(s)===null)return s}};
+  let man={};try{man=JSON.parse(await read(MANIFEST))||{}}catch(e){}
+  const old=man.id==id&&man.files||{},files={},now=stamp(new Date());
+  for(const f of out.files){
+    if(!here(f.path))continue;
+    try{
+      if(f.once){if(await read(f.path)===null){await write(f.path,f.text);done.written++}continue}
+      // find the workbook's own file, or a free name, never one of yours
+      let path,text,who="";
+      for(let n=0;;n++){
+        path=n?named(f.path,"_workbook",n):f.path;text=await read(path);
+        if(text===null||text===f.text)break;
+        if(text!==false&&(who=owner(path,text,id,old[path])))break;
+      }
+      if(path!=f.path)done.beside.push(short(path));
+      if(who=="edited"){
+        // nothing here has changed since you edited it, so your version stays
+        if(path.endsWith(".json")?old[path]==check(f.text):mark(text).was==mark(f.text).was){files[path]=old[path]||check(f.text);continue}
+        const copy=await unused(path,"_edited_"+now);await write(copy,text);done.kept.push(short(copy));
+      }
+      if(text!==f.text){await write(path,f.text);done.written++}
+      files[path]=check(f.text);
+    }catch(e){
+      done.failed.push(short(f.path));
+      Object.keys(old).filter(k=>k.startsWith(f.path.replace(/\.\w+$/,""))).forEach(k=>files[k]=old[k]);
+    }
+  }
+  // files it wrote before that no longer belong (a removed or renamed interview, say), if you haven't changed them
+  for(const [path,was] of Object.entries(old)){
+    if(path in files||BACKUP.test(path)||!here(path))continue;
+    try{const text=await read(path);if(typeof text=="string"&&owner(path,text,id,was)=="clean"){await remove(path);done.removed++}}
+    catch(e){files[path]=was}
+  }
+  // dated backups: a new one whenever your answers have changed, newest 20 kept
+  if(here("_workbook/backups/x")){
+    const order=k=>{const m=BACKUP.exec(k);return m[1]+"_"+(m[2]||"1").padStart(3,"0")};
+    const list=[];
+    try{
+      for(const k of Object.keys(old).filter(k=>BACKUP.test(k)).sort((a,b)=>order(a)<order(b)?-1:1)){
+        const text=await read(k);if(typeof text=="string"){list.push([k,text]);files[k]=old[k]}
+      }
+      const last=list[list.length-1];
+      if(!last||answersOf(last[1])!=canon(out.snap.fields)){
+        // numbered upwards within a minute, so a newer backup never takes an older one's name
+        let n=Math.max(0,...list.map(([k])=>BACKUP.exec(k)).filter(m=>m[1]==now).map(m=>+(m[2]||1))),path;
+        do path=named(`_workbook/backups/project_${now}.json`,"",++n);while(await read(path)!==null);
+        await write(path,out.data);list.push([path,out.data]);files[path]=check(out.data);
+      }
+      while(list.length>KEEP){
+        const [k,text]=list.shift();
+        if(check(text)==files[k])await remove(k);
+        delete files[k];
+      }
+    }catch(e){done.failed.push("the dated backup")}
+  }
+  if(dirs._workbook)await write(MANIFEST,JSON.stringify({app:"double-diamond",id,files},null,2));
+  return done;
+}
+
+/* A small .zip writer (files stored as they are), so no outside library is needed */
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
+function zipBlob(entries){ // [path, text], or [folder/, null]
+  const enc=new TextEncoder(),bytes=(...parts)=>new Uint8Array(parts.flatMap(([n,len])=>Array.from({length:len},(_,i)=>n>>>8*i&255)));
+  const d=new Date(),time=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,date=d.getFullYear()-1980<<9|d.getMonth()+1<<5|d.getDate();
+  const body=[],index=[];let offset=0;
+  entries.forEach(([path,text])=>{
+    const name=enc.encode(path),data=enc.encode(text||"");
+    let crc=~0;data.forEach(x=>crc=CRC[(crc^x)&255]^crc>>>8);crc=~crc>>>0;
+    // needs version 2.0, names are UTF-8, not compressed
+    const head=[[20,2],[0x800,2],[0,2],[time,2],[date,2],[crc,4],[data.length,4],[data.length,4],[name.length,2],[0,2]];
+    body.push(bytes([0x04034b50,4],...head),name,data);
+    index.push(bytes([0x02014b50,4],[20,2],...head,[0,2],[0,2],[0,2],[text===null?16:0,4],[offset,4]),name);
+    offset+=30+name.length+data.length;
+  });
+  const size=index.reduce((a,b)=>a+b.length,0);
+  return new Blob([...body,...index,bytes([0x06054b50,4],[0,2],[0,2],[entries.length,2],[entries.length,2],[size,4],[offset,4],[0,2])],{type:"application/zip"});
+}
+const codeNote=odd=>odd.length?` A participant code looks like a name, so that file is called ${odd.join(", ")}. Use codes like P1.`:"";
+function downloadZip(out,why=""){
+  const name=folderName(out.p);remember(out.p.id,name);
+  const backup={path:`_workbook/backups/project_${stamp(new Date())}.json`,text:out.data};
+  const made=out.files.filter(f=>!f.once).concat(backup);
+  const manifest={path:MANIFEST,text:JSON.stringify({app:"double-diamond",id:out.p.id,files:Object.fromEntries(made.map(f=>[f.path,check(f.text)]))},null,2)};
+  const entries=[[name+"/",null],...DIRS.map(d=>[`${name}/${d}/`,null]),...out.files.concat(backup,manifest).map(f=>[`${name}/${f.path}`,f.text])];
+  download(name+".zip",zipBlob(entries));
+  out.p.backed=Date.now();persist();say("Zip downloaded ✓");
+  notice(`${why}Downloaded ${name}.zip with your project folders inside. Unzip it where you keep your projects. If you’re asked to replace an older copy, keep both, or changes you made there will be lost.${codeNote(out.odd)}`,true);
+}
+
+/* The button */
+let parentDir=null,saving=false,replaceOk="";
+async function chooseParent(){
+  const h=await showDirectoryPicker({id:"dd-projects",mode:"readwrite",startIn:"documents"});
+  if(await ownerId(h)){notice(`“${h.name}” is one project’s own folder. Choose the folder that your project folders go in.`);return false}
+  parentDir=h;idb("readwrite",s=>s.put(h,"parent")).catch(()=>{});
+  return true;
+}
+function report(done,name,odd){
+  const n=(x,w)=>`${x} ${w}${x==1?"":"s"}`,few=l=>l.slice(0,3).join(", ")+(l.length>3?` and ${l.length-3} more`:"");
+  return [`Saved to “${name}” in “${parentDir.name}”.`,
+    done.written?`${n(done.written,"file")} written.`:"Everything was already up to date.",
+    done.kept.length&&`You had edited ${done.kept.length==1?"a file":"files"} that needed updating, so your version is kept as ${few(done.kept)}.`,
+    done.beside.length&&`You have your own ${done.beside.length==1?"file with a workbook name":"files with workbook names"}, so the workbook uses ${few(done.beside)} instead.`,
+    done.removed&&`${n(done.removed,"out-of-date file")} the workbook had written ${done.removed==1?"was":"were"} removed.`,
+    done.failed.length&&`Couldn’t write ${few(done.failed)}. Close it if it’s open somewhere, then save again.`
+  ].filter(Boolean).join(" ")+codeNote(odd);
+}
+async function saveFolder(pickFirst){
+  if(saving)return;
+  if(!val("brief_name")){notice("Give your project a name first, so its folder can be named after it.");go("brief");$("brief_name").focus();return}
+  saving=true;$("folder").disabled=true;
+  let out;
+  try{
+    out=folderFiles();const p=out.p; // read the answers now, before anything can change them
+    if(!window.showDirectoryPicker)return downloadZip(out);
+    if(pickFirst||!parentDir){if(!await chooseParent())return}
+    else if(await parentDir.requestPermission({mode:"readwrite"})!="granted")return notice(`The workbook wasn’t allowed to write in “${parentDir.name}”. Click Save project folder again and choose Allow.`);
+    say("Saving your project folder…");
+    const [root,name]=await projectDir(parentDir,p);
+    const newer=await newerCopy(root,out.snap);
+    if(newer&&replaceOk!=p.id+newer){
+      replaceOk=p.id+newer;say("Folder not saved.");
+      return notice(`That folder has a newer copy of this project, saved ${when(newer)}. To load it, click Open file and choose _workbook/project_latest.json inside “${name}”. To replace it with what’s here, click Save project folder again.`);
+    }
+    const done=await writeFolder(root,out);replaceOk="";
+    if(!done.failed.includes("project_latest.json"))p.backed=Date.now();
+    persist();say(`Folder saved ✓ (${new Date().toLocaleTimeString("en-NZ",{hour:"numeric",minute:"2-digit"})})`);
+    notice(report(done,name,out.odd),!done.failed.length);
+  }catch(e){
+    if(e.name=="AbortError")say("Folder not saved.");
+    else if(e.name=="SecurityError"&&!parentDir)downloadZip(out,"This page isn’t allowed to write folders here. ");
+    else if(e.name=="NotFoundError"){
+      parentDir=null;idb("readwrite",s=>s.delete("parent")).catch(()=>{});say("Folder not saved.");
+      notice("The folder you chose has been moved or deleted. Click Save project folder again to choose it.");
+    }else{
+      say("Folder not saved.");
+      notice(`Your project folder wasn’t saved. ${e.name=="NotAllowedError"?"The browser didn’t allow writing there.":e.message} Your work is still saved in this browser.`);
+    }
+  }finally{saving=false;$("folder").disabled=false}
+}
+$("folder").onclick=()=>saveFolder();
+$("where").onclick=()=>{shut();saveFolder(true)};
+$("where2").onclick=()=>{$("folderdlg").close();saveFolder(true)};
+$("folderhelp").onclick=()=>{
+  $("folderhow").textContent=!window.showDirectoryPicker?"This browser can’t write folders, so you get one .zip file with the same folders inside."
+    :parentDir?`This browser writes real folders. Yours go in “${parentDir.name}”.`
+    :"This browser writes real folders. The first time, you choose where your project folders go.";
+  $("where2").hidden=!window.showDirectoryPicker;$("folderdlg").showModal();
+};
+$("where").hidden=!window.showDirectoryPicker;
 
 /* ---------- Final presentation ---------- */
 const deck=make2("div",{id:"deck",hidden:true,tabIndex:-1});deck.setAttribute("role","dialog");deck.setAttribute("aria-label","Final presentation");document.body.append(deck);
@@ -1441,7 +1866,7 @@ document.addEventListener("keydown",e=>{
 $("present").onclick=present;$("slidespdf").onclick=slidesPdf;
 
 /* ---------- Start ---------- */
-const controls=["projects","guide","glink","openfile","tofile","cs","exportbtn","figmabtn","viewall"].map($);
+const controls=["projects","guide","glink","openfile","tofile","folder","cs","exportbtn","figmabtn","viewall"].map($);
 controls.forEach(e=>e.disabled=true);
 (()=>{
   try{window.claude?.use?.("downloads")?.then(d=>{if(d)dl=d}).catch(()=>{})}catch(e){} // optional extra inside Claude; must never stop start-up
