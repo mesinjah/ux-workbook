@@ -263,6 +263,26 @@ input[type=checkbox]{accent-color:var(--s,var(--ink))}
 .rec>.group{margin-top:14px}
 .rec>a{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
 
+/* Pictures: a contact sheet under the section they belong to */
+.pics{margin-top:20px}
+.addpics{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.addpics .add{margin:0}
+.addpics .help{flex:1;min-width:220px;margin:0;font-size:13px}
+.block.over{border-radius:12px;outline:2px dashed var(--s);outline-offset:10px;background:var(--tint)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px 14px;margin:0 0 14px;padding:0;list-style:none}
+.shots li{min-width:0}
+.shots .thumb{display:block;width:100%;aspect-ratio:4/3;padding:6px;overflow:hidden;border-radius:10px;background:var(--field);cursor:zoom-in}
+.shots .thumb:hover:not(:disabled){background:var(--field);border-color:var(--edge)}
+.shots .thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.shots .thumb span{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.shots input.cap{margin-top:6px;padding:6px 10px;font-size:14px}
+.shotbar{display:flex;gap:2px;align-items:center;margin-top:4px}
+.shotbar label{display:flex;flex:1;gap:7px;align-items:center;min-width:0;color:var(--muted);font-size:12.5px;line-height:1.3;cursor:pointer}
+.shotbar input{flex:none;width:15px;height:15px;margin:0}
+.shotbar button{min-width:28px;min-height:28px;padding:0;border-color:transparent;background:none;color:var(--muted);font-size:15px;line-height:1}
+.shotbar button[data-armed]{padding:0 8px;border-color:var(--ui-discover);color:var(--ui-discover);font-size:12px;font-weight:600}
+.capprint{display:none}
+
 /* Figma link cards */
 .card{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px;padding:6px 8px 6px 14px;border:1px solid var(--rule);border-radius:8px;font-size:13.5px}
 .card span{flex:1;min-width:160px;overflow-wrap:anywhere}
@@ -335,6 +355,17 @@ dd{margin:0;color:var(--muted)}
 #preview ul{margin:8px 0;padding-left:22px}
 #preview blockquote{margin:6px 0 0;color:var(--muted);font-size:13.5px}
 #csraw{width:100%;font-size:13.5px}
+#preview figure{margin:14px 0 0}
+#preview img{display:block;max-width:100%;max-height:460px;border:1px solid var(--rule);border-radius:8px}
+#preview figcaption{margin-top:6px;color:var(--muted);font-size:13.5px}
+
+/* A picture at full size */
+#picdlg{max-width:min(1200px,94vw);max-height:94vh;padding:16px;text-align:center}
+#picdlg img{display:block;max-width:100%;max-height:calc(94vh - 130px);margin:0 auto}
+#picdlg.tall img{max-height:none}
+#picdlg p{margin-top:10px}
+#picdlg p:empty{display:none}
+#picdlg form{margin-top:12px}
 
 #folderdlg{max-width:min(640px,92vw);max-height:92vh;padding:22px 28px 24px}
 #folderdlg h3{margin-top:14px}
@@ -364,6 +395,12 @@ dd{margin:0;color:var(--muted)}
 .slide .where polygon{stroke-width:1.5;stroke-linejoin:round}
 .slide.cover{background:#1C1E33;color:#fff;border-left-color:#fff}
 .slide.cover :is(.ey,.lead){color:#D9DBEC}
+.slide.pictures{justify-content:flex-start;padding:44px 64px 100px}
+.shotrow{display:flex;flex:1;gap:32px;min-height:0}
+.shotrow figure{display:flex;flex-direction:column;flex-basis:0;gap:10px;min-width:0;margin:0}
+.shotrow .frame{position:relative;flex:1;min-height:0}
+.shotrow img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shotrow figcaption{color:#3F435E;font-size:.62em;line-height:1.35;text-align:center;overflow-wrap:anywhere}
 #notes{position:absolute;left:0;right:0;bottom:48px;max-height:35%;overflow:auto;padding:14px 24px;background:#fff;color:#1C1E33;white-space:pre-line;font-size:16px}
 .dbar{position:absolute;right:12px;bottom:8px;display:flex;gap:8px;align-items:center;color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
 .dbar button{min-height:28px;padding:3px 10px;border-color:#8A8F9C;background:#1C1E33;color:#fff}
@@ -420,7 +457,7 @@ dd{margin:0;color:var(--muted)}
   section+section{margin-top:28pt}
   .stagehead{break-inside:avoid;break-after:avoid}
   .stagehead h2{font-size:24pt}
-  #sheet :is(.pills,.lead,.methods,.help,.tip,.i,button,.drop,.notes,.ihead,#icount,[data-codes],.rec>:not(.print),[data-card]:not(:has(.card))){display:none!important} /* workbook only: slides reuse some class names */
+  #sheet :is(.pills,.lead,.methods,.help,.tip,.i,button:not(.thumb),.drop,.notes,.ihead,#icount,[data-codes],.rec>:not(.print),[data-card]:not(:has(.card))){display:none!important} /* workbook only: slides reuse some class names */
   .block{margin-top:16pt;padding-top:10pt;break-inside:auto}
   .block.cp{margin-top:16pt;padding:10pt 12pt}
   .bhead{break-after:avoid}
@@ -452,6 +489,14 @@ dd{margin:0;color:var(--muted)}
   .rec{margin-top:4pt;padding:0;border:0}
   .rec .print:empty{display:none!important}
   .card{margin-top:2pt;padding:0;border:0}
+  .addpics,.shotbar{display:none!important}
+  .pics{margin-top:10pt}
+  .pics:not(:has(li)){display:none}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10pt;margin:0}
+  .shots .thumb{aspect-ratio:auto;min-height:0;padding:0;border:0;background:none}
+  .shots .thumb img{width:auto;max-width:100%;height:auto;max-height:90mm}
+  .capprint{display:block;margin-top:3pt;color:var(--muted);font-size:9pt}
+  .capprint:empty{display:none}
   .check,.card,p,li,.group:not(:has([data-rows])),.cp{break-inside:avoid}
   p,li{orphans:3;widows:3}
 }
@@ -559,11 +604,13 @@ dd{margin:0;color:var(--muted)}
     <dt>05_case-study</dt><dd>Your case study draft</dd>
     <dt>_workbook</dt><dd>Copies you can load again with Open file</dd>
   </dl>
+  <p>Pictures you add sit beside the notes in the matching folder, named like final-design_2026-12-26_01.png. If you remove one, it’s moved to _workbook/removed.</p>
   <p class="note">The workbook never deletes or replaces files you add. If you edit one of its files, it keeps your version as a copy before updating it. It never puts recordings in the folder.</p>
   <div class="bar"><button type="button" id="where2">Change project folder location</button></div>
 </dialog>
+<dialog id="picdlg" aria-label="Picture"><img id="picbig" alt=""><p id="piccap"></p><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="glossary" aria-labelledby="gh"><div class="dhead"><h2 id="gh">Glossary</h2><form method="dialog"><button class="quiet">Close glossary</button></form></div><dl></dl></dialog>
-<dialog id="case" aria-labelledby="ch"><h2 id="ch">Case study</h2><p class="note">Built from what you’ve written. Check you have permission to share client details before publishing.</p><p class="note warn" id="nonum"></p><div class="bar"><label class="check"><input type="checkbox" id="csrec"> Include recording details</label></div><div class="bar"><button type="button" id="csmd" class="primary">Export Markdown</button><button type="button" id="cscopy">Copy Markdown</button><button type="button" id="csrich">Copy as formatted text</button><button type="button" id="csclose">Close</button></div><div id="preview"></div><details><summary>Show Markdown</summary><textarea id="csraw" readonly rows="10" aria-label="Case study Markdown"></textarea></details></dialog>
+<dialog id="case" aria-labelledby="ch"><h2 id="ch">Case study</h2><p class="note">Built from what you’ve written. Check you have permission to share client details before publishing, and that pictures show no faces, names or email addresses.</p><p class="note warn" id="nonum"></p><div class="bar"><label class="check"><input type="checkbox" id="csrec"> Include recording details</label></div><div class="bar"><button type="button" id="csmd" class="primary">Export Markdown</button><button type="button" id="cscopy">Copy Markdown</button><button type="button" id="csrich">Copy as formatted text</button><button type="button" id="csclose">Close</button></div><div id="preview"></div><details><summary>Show Markdown</summary><textarea id="csraw" readonly rows="10" aria-label="Case study Markdown"></textarea></details></dialog>
 <dialog id="first" aria-labelledby="fh"><h2 id="fh">Bring your work across</h2><p>Choose the JSON backup you exported from the Claude workbook. You can also do this later with Open file.</p><div class="bar"><button type="button" id="firstopen" class="primary">Choose backup file</button><button type="button" onclick="this.closest('dialog').close()">Start without a backup</button></div></dialog>
 <script>
 const t=(k,l,h="")=>["t",k,l,h], i=(k,l,h="")=>["i",k,l,h], s=(k,l,x)=>["s",k,l,x], r=(k,l,c,h="")=>["r",k,l,c,h], c=(k,l)=>["c",k,l], fg=(k,l)=>["f",k,l];
@@ -777,9 +824,9 @@ function caseStudy(){
   $("nonum").textContent=!results.length?"No results yet, so that section is left out. Add them in Deliver.":/\d/.test(results.join())?"":"Your results have no numbers yet. Add some in Deliver.";
   return out;
 }
-const toMd=b=>b.map(([t,x,u],n)=>{
+const toMd=(b,picture=mdPicture)=>b.map(([t,x,u,pic],n)=>{
   const url=u&&u.replace(/\(/g,"%28").replace(/\)/g,"%29");
-  const line=t=="link"?`[${x}](${url})`:t=="img"?`> ${x}. [View in Figma](${url})`:({h1:"# ",h2:"## ",h3:"### ",li:"- ",p:""})[t]+x;
+  const line=t=="pic"?picture(pic):t=="link"?`[${x}](${url})`:t=="img"?`> ${x}. [View in Figma](${url})`:({h1:"# ",h2:"## ",h3:"### ",li:"- ",p:""})[t]+x;
   return (n?(t=="li"&&b[n-1][0]=="li"?"\n":"\n\n"):"")+line;
 }).join("");
 const make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
@@ -918,7 +965,7 @@ function slideData(){
   add("What we need from you",INK,[["big",v("ck_deliver_open")],["p",(who||when_)&&"Signed off: "+[who,when_].filter(Boolean).join(", ")]]);
   return out;
 }
-const has=p=>Object.values(p.fields).some(filled);
+const has=p=>!!p.pictures?.length||Object.values(p.fields).some(filled);
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Build the form ---------- */
@@ -961,7 +1008,7 @@ function stage(g){
   });
   let out=blocks.map((b,n)=>`<div class="block" id="b-${g.id}-${n}" data-title="${b.title}"><div class="bhead"><h3 tabindex="-1">${b.title}</h3>${b.head}</div>${b.body}<div class="fields">${b.fields.join("")}</div></div>`).join("");
   if(g.ck)out+=`<div class="block cp" id="b-${g.id}-cp" data-title="Checkpoint"><div class="bhead"><h3 tabindex="-1">${g.name} checkpoint</h3></div><p class="help">${CI[g.id]}</p><div class="fields">${g.ck.map((q,j)=>field(c(`ck_${g.id}_${j}`,q))).join("")}<div class="group"><label class="lab" for="ck_${g.id}_who">Who agreed</label><input class="m" id="ck_${g.id}_who" data-k="ck_${g.id}_who"><div class="print"></div></div><div class="group"><label class="lab" for="ck_${g.id}_when">When</label><input type="date" id="ck_${g.id}_when" data-k="ck_${g.id}_when"><span class="d"></span></div>${field(t(`ck_${g.id}_open`,"Open questions"))}</div><div class="act"><span class="note"></span><button type="button" class="stagebtn complete"></button></div></div>`;
-  if(g.id=="deliver")out+=`<div class="finale">${finaleMark}<div><h3>Final presentation</h3><p>Up to 10 slides, built from your answers.</p></div><div class="bar"><button type="button" id="present">Present final presentation →</button><button type="button" id="slidespdf">Download slides (PDF)</button></div></div>`;
+  if(g.id=="deliver")out+=`<div class="finale">${finaleMark}<div><h3>Final presentation</h3><p>Up to 10 slides from your answers, plus your pictures.</p></div><div class="bar"><button type="button" id="present">Present final presentation →</button><button type="button" id="slidespdf">Download slides (PDF)</button></div></div>`;
   const methods=g.m?`<div class="methods"><span>Methods</span>${g.m.map(m=>{const i=m.indexOf(":"),d=m.slice(i+1).trim();return `<details><summary>${m.slice(0,i)}</summary><p>${d[0].toUpperCase()+d.slice(1)}</p></details>`}).join("")}</div>`:"";
   return `<section id="${g.id}" class="hue" role="tabpanel" aria-labelledby="tab-${g.id}" tabindex="-1" style="--s:var(--ui-${g.id})"><header class="stagehead"><h2 tabindex="-1">${g.name}</h2><p class="pills"><span class="pill" data-pc="${g.id}"></span>${g.ck?`<span class="pill" data-cpstat="${g.id}"></span>`:""}</p><p class="lead help">${GI[g.id]}</p>${methods}</header>${out}</section>`;
 }
@@ -1283,7 +1330,7 @@ function show(p){
   try{localStorage.setItem(LAST,p.id)}catch(e){}
   form.querySelectorAll("[data-k]").forEach(e=>{const v=p.fields[e.dataset.k]||"";if(e.type=="checkbox")e.checked=!!v;else e.value=v;mirror(e)});
   form.querySelectorAll("[data-rows]").forEach(draw);
-  $("plan").hidden=true;applyGuide();openTab();paint();status();
+  drawPics();$("plan").hidden=true;applyGuide();openTab();paint();status();
 }
 $("projects").onclick=()=>{list();$("projectsdlg").showModal()};
 $("figmabtn").onclick=()=>$("figmadlg").showModal();
@@ -1337,7 +1384,8 @@ $("csclose").onclick=()=>$("case").close();
 $("csrec").onchange=()=>{const b=caseStudy();render(b,$("preview"));$("csraw").value=toMd(b)};
 
 async function backup(list,name){
-  try{await dl.save({filename:name+".json",data:JSON.stringify({app:"double-diamond",projects:list.map(({id,fields,saved,guide,tab})=>({id,fields,saved,guide,tab}))},null,2)})}
+  await picturesReady;
+  try{await dl.save({filename:name+".json",data:JSON.stringify({app:"double-diamond",projects:list.map(p=>record(p))},null,2)})}
   catch(e){return say(e.code=="declined"?"Export cancelled.":"Export didn’t work. Wait a moment and try again.")}
   list.forEach(p=>p.backed=Date.now());persist();queueFile();
 }
@@ -1352,26 +1400,31 @@ $("pdf").onclick=()=>{
 const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}},raw=read(KEY),firstRun=raw===null;
 if(raw){
   try{JSON.parse(raw)}catch(e){try{localStorage.setItem(KEY+"-damaged",raw)}catch(x){}}
-  // one-off copy of the data as it was before this redesign first touched it
-  if(read(KEY+"-before-redesign")===null)try{localStorage.setItem(KEY+"-before-redesign",raw)}catch(e){}
+  // one-off copies of the data as it was before the redesign, and then pictures, first touched it
+  ["-before-redesign","-before-pictures"].forEach(tag=>{if(read(KEY+tag)===null)try{localStorage.setItem(KEY+tag,raw)}catch(e){}});
 }
 function notice(m,ok){$("alertmsg").textContent=m;$("alert").className="banner"+(ok?" ok":"");$("alert").hidden=false}
 function download(name,data){const a=make2("a",{href:URL.createObjectURL(new Blob([data])),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 dl={save:async({filename,data})=>download(filename,data)};
 const FNAME="double-diamond-projects.json";
-const fileData=()=>JSON.stringify({app:"double-diamond",projects:Object.values(projects).filter(has).map(({id,fields,saved,guide,tab})=>({id,fields,saved,guide,tab}))},null,2);
+const fileData=()=>JSON.stringify({app:"double-diamond",projects:Object.values(projects).filter(has).map(p=>record(p))},null,2);
 const marked=()=>{Object.values(projects).filter(has).forEach(p=>p.backed=Date.now());persist()};
 const label=t=>{$("tofile").textContent=t;$("tofile").title=handle?handle.name:""};
-function queueFile(){if(!linked)return;clearTimeout(timer);timer=setTimeout(writeFile,1000)}
+let fileSize=0; // a file full of pictures is written less often
+function queueFile(){if(!linked)return;clearTimeout(timer);timer=setTimeout(writeFile,fileSize>8e6?8000:fileSize>2e6?4000:1000)}
 function writeFile(){
   clearTimeout(timer);
   if(!linked||!Object.values(projects).some(has))return;
-  const text=fileData();
-  fileChain=fileChain.then(async()=>{const w=await handle.createWritable();await w.write(text);await w.close();marked();label("Auto-saving to file ✓")})
-    .catch(()=>{linked=false;label("Reconnect file");notice("Couldn’t update your file. Click Reconnect file.")});
+  fileChain=fileChain.then(async()=>{
+    await picturesReady;
+    // if this browser has lost a picture, keep the copy the file already holds
+    if(Object.values(projects).some(p=>pics(p).some(x=>!DATA.has(x.id))))try{JSON.parse(await(await handle.getFile()).text()).projects.forEach(p=>takePictures(p.pictures))}catch(e){}
+    const text=fileData(),w=await handle.createWritable();fileSize=text.length;await w.write(text);await w.close();marked();label("Auto-saving to file ✓");
+  }).catch(()=>{linked=false;label("Reconnect file");notice("Couldn’t update your file. Click Reconnect file.")});
 }
 const idb=(mode,fn)=>new Promise((res,rej)=>{const o=indexedDB.open("dd",1);o.onupgradeneeded=()=>o.result.createObjectStore("h");o.onerror=rej;o.onsuccess=()=>{try{const tx=o.result.transaction("h",mode),q=fn(tx.objectStore("h"));tx.oncomplete=()=>res(q.result);tx.onerror=rej}catch(e){rej(e)}}});
 $("tofile").onclick=async()=>{
+  await picturesReady;
   if(!window.showSaveFilePicker){download(FNAME,fileData());marked();return}
   try{
     if(handle&&!linked){
@@ -1392,26 +1445,31 @@ function load(text){
   let list;try{list=JSON.parse(text).projects.filter(p=>p&&p.fields)}catch(e){}
   if(!list||!list.length){notice("That file isn’t a workbook backup.");return false}
   Object.values(projects).forEach(p=>{if(!has(p))delete projects[p.id]});
-  let top,added=0,updated=0,same=0;
+  let top,added=0,updated=0,same=0;const replaced=[],missing=new Set();
   list.forEach(p=>{
-    const fields=clean(p.fields),key=canon(fields);
-    if(key=="[]")return;
+    const fields=clean(p.fields),key=canon(fields),pictures=p.pictures&&takePictures(p.pictures);
+    if(key=="[]"&&!pictures?.length)return;
+    (pictures||[]).forEach(x=>{if(!DATA.has(x.id))missing.add(x.id)});
+    // a file from before pictures existed is compared on its answers alone
+    const alike=x=>!!x&&canon(x.fields)==key&&(!pictures||picKey(x.pictures)==picKey(pictures));
     const mine=p.id&&projects[p.id];
-    const twin=mine&&canon(mine.fields)==key?mine:Object.values(projects).find(x=>canon(x.fields)==key);
+    const twin=alike(mine)?mine:Object.values(projects).find(alike);
     if(twin){same++;top=top||twin;return}
     // a newer copy in this browser is never overwritten
     const newer=mine&&(mine.saved||0)>(p.saved||0),id=/^[\w-]+$/.test(p.id||"")&&!newer?p.id:blank().id;
     if(mine&&!newer)updated++;else added++;
-    projects[id]={id,fields,saved:p.saved||Date.now(),backed:Date.now(),guide:p.guide??1,intro:0,tab:p.tab};
+    const keep=pictures||(mine&&!newer?mine.pictures:null); // an old file never removes your pictures
+    if(mine&&!newer)replaced.push(...pics(mine).map(x=>x.id));
+    projects[id]={id,fields,saved:p.saved||Date.now(),backed:Date.now(),guide:p.guide??1,intro:0,tab:p.tab,...(keep&&{pictures:keep})};
     top=top||projects[id];
   });
-  show(top||pick());persist();queueFile();
-  const n=(x,word)=>x?`${x} ${word}`:"";
-  notice(top?`File opened: ${[n(added,"added"),n(updated,"updated"),n(same,"already here")].filter(Boolean).join(", ")}.`:"That file has no answers in it.",!!top);
+  show(top||pick());persist();queueFile();dropData(replaced);
+  const n=(x,word)=>x?`${x} ${word}`:"",gone=missing.size;
+  notice(top?`File opened: ${[n(added,"added"),n(updated,"updated"),n(same,"already here")].filter(Boolean).join(", ")}.${gone?` ${gone==1?"One picture isn’t":gone+" pictures aren’t"} inside that file. Look in your project folder.`:""}`:"That file has no answers in it.",!!top);
   return true;
 }
 $("openfile").onclick=$("openfile2").onclick=$("firstopen").onclick=()=>$("openinput").click();
-$("openinput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f&&load(await f.text())){$("first").close();$("projectsdlg").close()}};
+$("openinput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const text=await f.text();await picturesReady;if(load(text)){$("first").close();$("projectsdlg").close()}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&linked)writeFile()});
 addEventListener("storage",e=>{if(e.key!=KEY||!e.newValue)return;try{projects=JSON.parse(e.newValue)}catch(x){return}show(projects[cur.id]||pick())});
 async function ready(){
@@ -1421,6 +1479,298 @@ async function ready(){
   let ok=false;try{ok=await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){}
   if(!ok)notice("Your browser didn’t agree to keep this data permanently, so it could clear it. Use Save to file to keep a copy.");
 }
+
+/* ---------- Pictures ---------- */
+// The image itself has its own store in this browser. Its caption and order are kept with the project, apart from the answers.
+// section: [the folder note it sits beside, start of its file name, what to add]
+const SLOTS={
+  brief_ask:["00_admin/project-brief","current-design","What exists now, before you change it."],
+  discover_map:["01_discover/competitors/competitors","competitors","Competitor screenshots or your stakeholder map."],
+  discover_findings:["01_discover/raw-findings","findings","Analytics charts or photos of notes. Leave out faces, names and email addresses."],
+  fig_define:["02_define/synthesis/affinity-map","affinity-map","A photo or export of your grouped notes."],
+  define_persona:["02_define/personas/personas","personas","Persona or jobs-to-be-done posters."],
+  define_journey:["02_define/journey-maps/current-state-journey-map","journey-map","Your journey map."],
+  fig_develop:["03_develop/ideas/ideas","ideas","Sketches and concept boards."],
+  develop_flow:["03_develop/wireframes-prototypes/wireframes-and-prototypes","flows-and-wireframes","User flows, wireframes and prototype screens."],
+  develop_tasks:["03_develop/usability-testing/usability-testing","testing","Before-and-after fixes or heatmaps. Leave out faces, names and email addresses."],
+  fig_deliver:["04_deliver/final-designs/final-solution","final-design","The screens you’re shipping."],
+  deliver_handoff:["04_deliver/handoff/handoff","handoff","Specs or redlines."],
+  deliver_4:["04_deliver/results/launch-results","results","Charts or analytics after launch."]};
+const DATA=new Map(); // picture id → data: URL
+const pics=p=>p.pictures||[];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pictureStore=(mode,fn)=>new Promise((res,rej)=>{
+  const o=indexedDB.open("dd-pictures",1);
+  o.onupgradeneeded=()=>o.result.createObjectStore("pictures");
+  o.onerror=()=>rej(o.error);
+  o.onsuccess=()=>{
+    const db=o.result,end=(f,x)=>{db.close();f(x)};
+    try{const tx=db.transaction("pictures",mode),out=fn(tx.objectStore("pictures"));tx.oncomplete=()=>end(res,out);tx.onerror=tx.onabort=()=>end(rej,tx.error)}
+    catch(e){end(rej,e)}
+  };
+});
+const readPictures=()=>pictureStore("readonly",s=>[s.getAllKeys(),s.getAll()]).then(([ids,all])=>ids.result.forEach((id,i)=>DATA.set(id,all.result[i])));
+const picturesReady=readPictures().catch(()=>notice("This browser couldn’t load your pictures. Your writing is fine.")).then(()=>drawPics());
+function keepData(id,src){
+  DATA.set(id,src);
+  return pictureStore("readwrite",s=>s.put(src,id)).catch(()=>notice("This browser couldn’t keep a picture. Use Save to file before you close this page."));
+}
+// an image goes only when no project uses it any more
+function dropData(ids){
+  const used=new Set(Object.values(projects).flatMap(p=>pics(p).map(x=>x.id)));
+  ids.filter(id=>!used.has(id)).forEach(id=>{DATA.delete(id);pictureStore("readwrite",s=>s.delete(id)).catch(()=>{})});
+}
+
+// Smaller copy for saving. Drawing it afresh also leaves behind hidden details such as where a photo was taken.
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    const W=img.naturalWidth,H=img.naturalHeight,short=Math.min(W,H),long=Math.max(W,H);
+    if(!short)throw new Error("empty");
+    // very long screenshots keep more of their length, so the text stays readable
+    const k=Math.min(1,...(long/short>2.2?[900/short,5000/long]:[1600/long]));
+    const w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k));
+    const canvas=make2("canvas",{width:w,height:h}),g=canvas.getContext("2d");
+    g.imageSmoothingQuality="high";g.drawImage(img,0,0,w,h);
+    let ext="png",src=file.type=="image/jpeg"?"":canvas.toDataURL("image/png");
+    if(!src||src.length>900000){ // photos, and very heavy screenshots, become JPG on white
+      g.globalCompositeOperation="destination-over";g.fillStyle="#fff";g.fillRect(0,0,w,h);
+      ext="jpg";src=canvas.toDataURL("image/jpeg",.86);
+    }
+    return {src,w,h,ext};
+  }finally{URL.revokeObjectURL(url)}
+}
+let adding=Promise.resolve();
+function addPictures(at,files){
+  const home=cur,all=[...files],good=all.filter(f=>/^image\//.test(f.type));
+  if(!good.length)return notice("Only pictures can go here, such as a PNG or JPG.");
+  adding=adding.then(async()=>{
+    say(good.length==1?"Adding a picture…":`Adding ${good.length} pictures…`);
+    let added=0;const bad=[];
+    for(const file of good){
+      try{
+        const {src,w,h,ext}=await shrink(file),id=uid();
+        await keepData(id,src); // the image is safely stored before the project mentions it
+        if(home.gone){dropData([id]);break} // the project was deleted meanwhile
+        const p=projects[home.id]||home;
+        const start=`${SLOTS[at][1]}_${ymd(new Date())}_`,n=1+Math.max(0,...pics(p).filter(x=>x.name.startsWith(start)).map(x=>+x.name.slice(start.length)||0));
+        projects[p.id]=p;p.pictures=[...pics(p),{id,at,name:start+pad(n),ext,w,h,cap:"",show:1}];p.dirty=1;
+        if(p===cur){drawPics();edited()}else save(p);
+        added++;
+      }catch(e){bad.push(file.name||"that picture")}
+    }
+    if(!added)say("No picture added.");
+    if(bad.length)notice(`This browser couldn’t read ${bad.join(", ")}. Save it as a JPG or PNG and try again.`);
+    else if(all.length>good.length)notice("Some files weren’t pictures, so they were left out.");
+  });
+}
+
+function drawPics(){
+  if(!cur)return;
+  form.querySelectorAll(".shots").forEach(ul=>{
+    const mine=pics(cur).filter(x=>x.at==ul.dataset.pics);
+    ul.replaceChildren(...mine.map(shot));ul.hidden=!mine.length;
+  });
+}
+function shot(x,i,list){
+  const li=make2("li"),src=DATA.get(x.id),n=`picture ${i+1}`;
+  li.dataset.pic=x.id;
+  li.innerHTML=`<button type="button" class="thumb" data-view title="View larger">${src?'<img draggable="false">':"<span>This picture isn’t in this browser. Look in your project folder.</span>"}</button><input class="cap" maxlength="200" placeholder="Add a caption" aria-label="Caption for ${n}"><p class="capprint"></p><div class="shotbar"><label><input type="checkbox"> Case study and slides</label><button type="button" data-move="-1" aria-label="Move ${n} earlier" title="Move earlier">←</button><button type="button" data-move="1" aria-label="Move ${n} later" title="Move later">→</button><button type="button" data-drop aria-label="Remove ${n}" title="Remove">×</button></div>`;
+  if(src){const img=li.querySelector("img");img.src=src;img.alt=x.cap.trim()||`Picture ${i+1}`}
+  const cap=li.querySelector(".cap");cap.value=x.cap;cap.classList.toggle("has",!!x.cap);li.querySelector(".capprint").textContent=x.cap;
+  li.querySelector("[type=checkbox]").checked=!!x.show;
+  li.querySelector('[data-move="-1"]').disabled=!i;li.querySelector('[data-move="1"]').disabled=i==list.length-1;
+  return li;
+}
+const pictureOf=el=>pics(cur).find(x=>x.id==el.closest("li[data-pic]")?.dataset.pic);
+function removePicture(x){
+  const i=pics(cur).filter(y=>y.at==x.at).indexOf(x);
+  cur.pictures=pics(cur).filter(y=>y!==x);dropData([x.id]);drawPics();edited();
+  const left=form.querySelectorAll(`.shots[data-pics="${x.at}"] li`);
+  (left[Math.min(i,left.length-1)]?.querySelector("[data-drop]")||form.querySelector(`[data-addpic="${x.at}"]`)).focus();
+}
+function movePicture(x,step){
+  const all=pics(cur).slice(),mine=all.filter(y=>y.at==x.at),other=mine[mine.indexOf(x)+step];
+  if(!other)return;
+  const a=all.indexOf(x),b=all.indexOf(other);[all[a],all[b]]=[all[b],all[a]];
+  cur.pictures=all;drawPics();edited();
+  const li=form.querySelector(`li[data-pic="${x.id}"]`),same=li.querySelector(`[data-move="${step}"]`);
+  (same.disabled?li.querySelector(`[data-move="${-step}"]`):same).focus();
+}
+Object.entries(SLOTS).forEach(([key,[,,about]])=>{
+  const block=form.querySelector(`[data-k="${key}"],[data-k="${key}_0"],[data-rows="${key}"]`).closest(".block");
+  block.dataset.slot=key;
+  block.insertAdjacentHTML("beforeend",`<div class="pics"><ul class="shots" data-pics="${key}" hidden></ul><div class="addpics"><button type="button" class="add" data-addpic="${key}" title="You can also drop files onto this section, or paste a screenshot while you’re in it" aria-label="Add pictures to ${block.dataset.title}">Add pictures</button><input type="file" accept="image/*" multiple hidden><span class="help">${about}</span></div></div>`);
+});
+form.addEventListener("click",e=>{
+  const b=e.target.closest(".pics button");if(!b)return;
+  if(b.dataset.addpic)return b.nextElementSibling.click();
+  const x=pictureOf(b);if(!x)return;
+  if("view" in b.dataset){if(DATA.has(x.id))look(x)}
+  else if("drop" in b.dataset)sure(b,"×",()=>removePicture(x),"Sure?");
+  else movePicture(x,+b.dataset.move);
+});
+form.addEventListener("input",e=>{
+  const x=e.target.matches(".cap")&&pictureOf(e.target);if(!x)return;
+  x.cap=e.target.value;
+  const li=e.target.closest("li"),img=li.querySelector("img");
+  li.querySelector(".capprint").textContent=x.cap;e.target.classList.toggle("has",!!x.cap);if(img)img.alt=x.cap.trim()||"Picture";
+  edited();
+});
+form.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.matches(".addpics input")){addPictures(el.previousElementSibling.dataset.addpic,el.files);el.value="";return}
+  const x=el.matches(".shotbar input")&&pictureOf(el);if(x){x.show=el.checked?1:0;edited()}
+});
+// Drop files on a section, or paste a screenshot while you're working in it
+const holdsFiles=e=>[...e.dataTransfer?.types||[]].includes("Files");
+form.querySelectorAll(".block[data-slot]").forEach(b=>{
+  b.addEventListener("dragover",e=>{if(!holdsFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect="copy";b.classList.add("over")});
+  b.addEventListener("dragleave",e=>{if(!b.contains(e.relatedTarget))b.classList.remove("over")});
+  b.addEventListener("drop",e=>{if(!holdsFiles(e))return;e.preventDefault();b.classList.remove("over");addPictures(b.dataset.slot,e.dataTransfer.files)});
+});
+// a file dropped anywhere else would otherwise open in place of the workbook
+addEventListener("dragover",e=>{if(holdsFiles(e)&&!e.defaultPrevented){e.preventDefault();e.dataTransfer.dropEffect="none"}});
+addEventListener("drop",e=>{if(holdsFiles(e))e.preventDefault()});
+document.addEventListener("paste",e=>{
+  const files=[...e.clipboardData?.files||[]].filter(f=>/^image\//.test(f.type));
+  const block=e.target.closest?.(".block[data-slot]")||document.activeElement?.closest?.(".block[data-slot]");
+  // if there's text as well and you're in a box, you meant the text
+  if(!files.length||!block||e.target.matches?.("input,textarea")&&e.clipboardData.getData("text/plain").trim())return;
+  e.preventDefault();addPictures(block.dataset.slot,files);
+});
+function look(x){
+  const img=$("picbig");img.src=DATA.get(x.id);img.alt=x.cap.trim()||"Picture";
+  $("piccap").textContent=x.cap;$("picdlg").classList.toggle("tall",x.h>x.w*2.2);$("picdlg").showModal();
+}
+$("picdlg").onclick=e=>{if(e.target==$("picdlg"))$("picdlg").close()};
+
+// Duplicating, deleting and clearing take the pictures with them
+const dup0=$("dup").onclick,del0=$("del").onclick,clear0=$("clearyes").onclick;
+$("dup").onclick=()=>{const from=pics(cur);dup0();if(from.length){cur.pictures=from.map(x=>({...x}));drawPics();save(cur)}};
+$("del").onclick=()=>{const p=cur,mine=pics(p).map(x=>x.id);del0();if(!projects[p.id]){p.gone=1;dropData(mine)}};
+$("clearyes").onclick=()=>{Object.values(projects).forEach(p=>p.gone=1);clear0();DATA.clear();pictureStore("readwrite",s=>s.clear()).catch(()=>{})};
+// pictures added in another tab
+addEventListener("storage",e=>{
+  if(e.key!=KEY)return;
+  const refill=()=>pics(cur).some(x=>!DATA.has(x.id))&&readPictures().then(drawPics).catch(()=>{});
+  refill();setTimeout(refill,1500);
+});
+
+/* Pictures in files */
+const picKey=list=>JSON.stringify((list||[]).map(x=>[x.id,x.at,x.cap||"",x.show?1:0]));
+const content=p=>canon(p.fields)+picKey(p.pictures); // what makes two copies of a project different
+const folderOf=path=>path.slice(0,path.lastIndexOf("/"));
+const pictureFile=x=>`${folderOf(SLOTS[x.at][0])}/${x.name}.${x.ext}`;
+// A project as it's written to a file. "slim" leaves the images out.
+const record=(p,slim)=>({id:p.id,fields:p.fields,saved:p.saved,guide:p.guide,tab:p.tab,
+  ...(p.pictures&&{pictures:p.pictures.map(x=>slim?{...x,file:pictureFile(x)}:{...x,src:DATA.get(x.id)})})});
+// Pictures from a file you open: each one is checked before it's trusted
+function takePictures(list){
+  return (Array.isArray(list)?list:[]).filter(x=>x&&Object.hasOwn(SLOTS,x.at)&&/^[\w-]+$/.test(x.id||"")&&/^[a-z0-9_-]+$/.test(x.name||"")).map(x=>{
+    const type=/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.exec(x.src||"");
+    if(type&&!DATA.has(x.id))keepData(x.id,x.src);
+    return {id:x.id,at:x.at,name:x.name,ext:x.ext=="png"?"png":"jpg",w:+x.w||1,h:+x.h||1,cap:text(x.cap).slice(0,200),show:x.show?1:0};
+  });
+}
+const binary=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return s};
+const bytesOf=src=>Uint8Array.from(atob(src.slice(src.indexOf(",")+1)),c=>c.charCodeAt(0));
+const srcOf=(u,ext)=>`data:image/${ext=="png"?"png":"jpeg"};base64,${btoa(binary(u))}`;
+const mdPicture=x=>`*Picture: ${one(x.cap.trim())||"no caption"}* (${x.name}.${x.ext})`;
+
+/* Case study */
+const STORY=["Overview","My role","Problem","Process","Key insight","Solution","Results","Reflection","Recording details"];
+const PLACE={brief_ask:["Problem"],discover_map:["Process","Discover"],discover_findings:["Process","Discover"],fig_define:["Process","Define"],define_persona:["Process","Define"],define_journey:["Process","Define"],fig_develop:["Process","Develop"],develop_flow:["Process","Develop"],develop_tasks:["Process","Develop"],fig_deliver:["Solution"],deliver_handoff:["Solution"],deliver_4:["Results"]};
+const shared=()=>pics(cur).filter(x=>x.show&&DATA.has(x.id));
+const study1=caseStudy;
+caseStudy=()=>{
+  const out=study1(),shown=shared();
+  if(!shown.length)return out;
+  const head=[],parts=[];
+  out.forEach(b=>{if(b[0]=="h2")parts.push({name:b[1],list:[]});else(parts.length?parts[parts.length-1].list:head).push(b)});
+  const part=name=>{
+    let s=parts.find(x=>x.name==name);
+    if(!s){s={name,list:[]};const at=parts.findIndex(x=>STORY.indexOf(x.name)>STORY.indexOf(name));parts.splice(at<0?parts.length:at,0,s)}
+    return s;
+  };
+  Object.entries(PLACE).forEach(([slot,[name,stage]])=>{
+    const mine=shown.filter(x=>x.at==slot).map(x=>["pic",x.cap.trim(),undefined,x]);
+    if(!mine.length)return;
+    const list=part(name).list;
+    if(!stage)return list.push(...mine);
+    // inside Process, each stage keeps its own heading, in stage order
+    let i=list.findIndex(b=>b[0]=="h3"&&b[1]==stage);
+    if(i<0){const order=S.map(g=>g.name);i=list.findIndex(b=>b[0]=="h3"&&order.indexOf(b[1])>order.indexOf(stage));if(i<0)i=list.length;list.splice(i,0,["h3",stage])}
+    let end=list.findIndex((b,j)=>j>i&&b[0]=="h3");if(end<0)end=list.length;
+    list.splice(end,0,...mine);
+  });
+  if(shown.some(x=>x.at=="deliver_4")&&$("nonum").textContent.startsWith("No results yet"))$("nonum").textContent="No results written yet. Add them in Deliver.";
+  return [...head,...parts.flatMap(s=>[["h2",s.name],...s.list])];
+};
+const render0=render;
+render=(b,el)=>{
+  el.replaceChildren();
+  let run=[];
+  const flush=()=>{const d=make("div","");render0(run,d);el.append(...d.childNodes);run=[]};
+  b.forEach(x=>{
+    if(x[0]!="pic")return run.push(x);
+    flush();
+    const f=make("figure",""),img=make("img","");img.src=DATA.get(x[3].id);img.alt=x[1]||"Picture";
+    f.append(img);if(x[1])f.append(make("figcaption",x[1]));el.append(f);
+  });
+  flush();
+};
+// Download Markdown lists each picture under its stage
+const project0=project;
+project=()=>{
+  const out=project0();
+  S.forEach((g,i)=>{
+    const mine=pics(cur).filter(x=>g.f.some(f=>f[1]==x.at));
+    if(!mine.length)return;
+    let at=out.findIndex(b=>b[0]=="h2"&&b[1]==g.name);
+    if(at<0){at=out.findIndex(b=>b[0]=="h2"&&S.findIndex(s=>s.name==b[1])>i);if(at<0)at=out.length;out.splice(at,0,["h2",g.name])}
+    let end=out.findIndex((b,j)=>j>at&&b[0]=="h2");if(end<0)end=out.length;
+    out.splice(end,0,["h3","Pictures"],...mine.map(x=>["pic",x.cap,undefined,x]));
+  });
+  return out;
+};
+
+/* Slides: your pictures follow the slide they belong to */
+const slides0=slideData;
+slideData=()=>{
+  const out=slides0(),shown=shared();
+  if(!shown.length)return out;
+  const at={"Final presentation":0,"The ask":1,"What we found":3,"Key insight":5,"The problem we solved":5,"What we chose and why":7,"The solution":9,"Did it work?":11,"What we learned":13,"What we need from you":14};
+  const more=[
+    [2,"Where we started","#1F2430",["brief_ask"]],
+    [4,"Research","var(--discover)",["discover_map","discover_findings"]],
+    [6,"Defining the problem","var(--define)",["fig_define","define_persona","define_journey"]],
+    [8,"Exploring and testing","var(--develop)",["fig_develop","develop_flow","develop_tasks"]],
+    [10,"The design","var(--deliver)",["fig_deliver","deliver_handoff"]],
+    [12,"Results","var(--deliver)",["deliver_4"]]
+  ].flatMap(([place,title,color,slots])=>{
+    const groups=[];let room=0;
+    slots.flatMap(s=>shown.filter(x=>x.at==s)).forEach(x=>{
+      const size=x.h>x.w*1.2?1:1.5; // three upright screens to a slide, or two wide ones
+      if(size>room){groups.push([]);room=3}
+      groups[groups.length-1].push(x);room-=size;
+    });
+    return groups.map(shots=>[place,{title,color,p:[],notes:"",cls:"pictures",shots}]);
+  });
+  return [...out.map(s=>[at[s.title],s]),...more].sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+};
+const slideShots=list=>{
+  const row=make2("div",{className:"shotrow"});
+  list.forEach(x=>{
+    const f=make2("figure"),frame=make2("div",{className:"frame"}),cap=x.cap.trim();
+    f.style.flexGrow=x.h>x.w*1.2?1:1.5;
+    frame.append(make2("img",{src:DATA.get(x.id),alt:cap||"Picture"}));f.append(frame);
+    if(cap)f.append(make2("figcaption",{textContent:cap}));
+    row.append(f);
+  });
+  return row;
+};
 
 /* ---------- Project folder: real folders in Chrome and Edge, one .zip elsewhere ---------- */
 // Every folder is created, even when it's empty
@@ -1560,21 +1910,27 @@ function readme(name){
     ["Figma","Prototypes","Recordings","Other links"].flatMap(k=>{const l=links.filter(x=>x.kind==k);return l.length?[`### ${k}\n\n${l.map(x=>"- "+linkText(x.url,x.where)).join("\n")}`]:[]}).join("\n\n")||"No links yet.",
     "## Folders",GUIDE,
     "Naming: numbered stage folders, YYYY-MM-DD dates, lowercase-with-hyphens, _v01 versions, participant codes only.",
-    "Saving again updates only the files the workbook wrote. Your own files are left alone. If you edit one of the workbook’s files, your version is kept as a copy before it’s updated."
+    "Saving again updates only the files the workbook wrote. Your own files are left alone. If you edit one of the workbook’s files, your version is kept as a copy before it’s updated.",
+    ...(cur.pictures?["Pictures sit beside the notes in each stage folder. One you remove in the workbook is moved to _workbook/removed."]:[])
   ].join("\n\n")+"\n";
 }
-// Built from the answers at the moment you click, before any waiting
+// The way from one file in the folder to another, for links between them
+const rel=(from,to)=>{const a=from.split("/").slice(0,-1),b=to.split("/");let i=0;while(i<a.length&&a[i]==b[i])i++;return "../".repeat(a.length-i)+b.slice(i).join("/")};
+const folderPicture=path=>x=>{const cap=one(x.cap.trim());return `![${cap.replace(/[\[\]]/g," ")||"Picture"}](${rel(path,pictureFile(x))})`+(cap?`\n\n*${cap}*`:"")};
+// Built from the answers at the moment you click, before anything can change them
 function folderFiles(){
   const p=cur,name=val("brief_name")||"Untitled project",files=[],links={};
-  const add=(path,blocks)=>files.push({path,text:sign(toMd(blocks)+"\n",p.id)});
+  const add=(path,blocks)=>files.push({path,text:sign(toMd(blocks,folderPicture(path))+"\n",p.id)});
   const page=(path,title,body)=>add(path,[["h1",title],["p","Project: "+name],...(body.length?body:[["p","Nothing written yet."]])]);
   const note=(dir,v,where)=>urls(v).forEach(u=>{const m=links[dir]||(links[dir]=new Map());if(!m.has(u))m.set(u,where)});
   files.push({path:"README.md",text:sign(readme(name),p.id)});
   SECTIONS.forEach(([path,title,list])=>{
     const fields=list.split(" "),dir=path.slice(0,path.lastIndexOf("/"));
-    page(path+".md",title,sectionBlocks(fields,title));
+    const shots=pics(p).filter(x=>SLOTS[x.at][0]==path).map(x=>["pic",x.cap,undefined,x]);
+    page(path+".md",title,[...sectionBlocks(fields,title),...(shots.length?[["h2","Pictures"],...shots]:[])]);
     fields.forEach(k=>{const f=find(k);subs(f).forEach(x=>note(dir,p.fields[x],f[2]))});
   });
+  pics(p).forEach(x=>files.push({path:pictureFile(x),pic:x,bytes:DATA.has(x.id)?bytesOf(DATA.get(x.id)):null}));
   page("00_admin/sign-offs.md","Sign-offs",signoffs());
   S.slice(1).forEach(g=>note("00_admin",p.fields[`ck_${g.id}_open`],g.name+" open questions"));
   const {list,odd}=interviewFiles(name);
@@ -1588,9 +1944,10 @@ function folderFiles(){
   study.forEach(([,text,url])=>note("05_case-study",url||text,url?text:"Case study"));
   Object.entries(links).forEach(([dir,m])=>add(dir+"/links.md",[["h1","Links"],["p","Project: "+name],...[...m].map(([u,where])=>["li",linkText(u,where)])]));
   ["00_admin/consent","01_discover/interviews/recordings"].forEach(d=>files.push({path:d+"/README.txt",text:PRIVATE+"\n",once:true}));
-  const data=JSON.stringify({app:"double-diamond",projects:[{id:p.id,fields:p.fields,saved:p.saved,guide:p.guide,tab:p.tab}]},null,2);
+  const file=slim=>JSON.stringify({app:"double-diamond",projects:[record(p,slim)]},null,2);
+  const data=file(),slim=file(true); // backups leave the images out, so twenty of them stay small
   files.push({path:LATEST,text:data});
-  return {p,name,files,data,snap:JSON.parse(data).projects[0],odd};
+  return {p,name,files,data,slim,snap:JSON.parse(slim).projects[0],odd};
 }
 
 /* Writing real folders */
@@ -1627,16 +1984,17 @@ function owner(path,text,id,was){
   if(path.endsWith(".json")){try{if(JSON.parse(text).projects[0].id!=id)return ""}catch(e){return ""}return was&&was!=check(text)?"edited":"clean"}
   const m=mark(text);return !m||m.id!=id?"":m.was==m.now?"clean":"edited";
 }
-const answersOf=text=>{try{return canon(JSON.parse(text).projects[0].fields)}catch(e){return null}};
+const answersOf=text=>{try{return content(JSON.parse(text).projects[0])}catch(e){return null}};
 async function newerCopy(root,snap){
   try{
     const q=JSON.parse(await textOf(await root.getDirectoryHandle("_workbook"),"project_latest.json")).projects[0];
-    return q.id==snap.id&&(q.saved||0)>(snap.saved||0)&&canon(q.fields)!=canon(snap.fields)?q.saved:0;
+    return q.id==snap.id&&(q.saved||0)>(snap.saved||0)&&content(q)!=content(snap)?q.saved:0;
   }catch(e){return 0}
 }
+const checkBytes=u=>check(binary(u)),same=(a,b)=>a.length==b.length&&a.every((x,i)=>x==b[i]);
 // Writes only the workbook's own files. Yours are never replaced or removed.
 async function writeFolder(root,out){
-  const id=out.p.id,dirs={"":root},done={written:0,kept:[],beside:[],removed:0,failed:[]};
+  const id=out.p.id,dirs={"":root},done={written:0,kept:[],beside:[],removed:0,failed:[],back:0,aside:0};
   const split=path=>{const i=path.lastIndexOf("/");return [path.slice(0,Math.max(0,i)),path.slice(i+1)]};
   for(const d of DIRS){
     const [up,n]=split(d);if(!dirs[up])continue;
@@ -1649,12 +2007,57 @@ async function writeFolder(root,out){
   const short=path=>path.slice(path.lastIndexOf("/")+1);
   const named=(path,tag,n)=>path.replace(/(\.\w+)$/,`${tag}${n>1?"-"+n:""}$1`);
   const unused=async(path,tag)=>{for(let n=1;;n++){const s=named(path,tag,n);if(await read(s)===null)return s}};
+  const readBytes=async path=>{
+    const [d,n]=split(path);
+    try{return new Uint8Array(await(await(await dirs[d].getFileHandle(n)).getFile()).arrayBuffer())}
+    catch(e){if(e.name=="NotFoundError")return null;if(e.name=="TypeMismatchError")return false;throw e}
+  };
+  // pictures that leave a stage folder are kept in _workbook/removed, never thrown away
+  const aside=async(path,data)=>{
+    dirs["_workbook/removed"]=await (await root.getDirectoryHandle("_workbook",{create:true})).getDirectoryHandle("removed",{create:true});
+    for(let n=1;;n++){
+      const to=named("_workbook/removed/"+short(path),"",n),there=await readBytes(to);
+      if(there&&same(there,data))return;
+      if(there===null){await write(to,data);done.aside++;return}
+    }
+  };
   let man={};try{man=JSON.parse(await read(MANIFEST))||{}}catch(e){}
-  const old=man.id==id&&man.files||{},files={},now=stamp(new Date());
+  const old=man.id==id&&man.files||{},files={},now=stamp(new Date()),moved=[];
+  const keepOld=path=>Object.keys(old).filter(k=>k.startsWith(path.replace(/\.\w+$/,""))).forEach(k=>files[k]=old[k]);
+  const writePicture=async f=>{
+    // not in this browser (opened from a backup): take it back from the folder, and never remove it
+    if(!f.bytes){
+      const data=await readBytes(f.path);
+      if(data){keepData(f.pic.id,srcOf(data,f.pic.ext));done.back++}
+      return keepOld(f.path);
+    }
+    let path,data;
+    for(let n=0;;n++){
+      path=n?named(f.path,"_workbook",n):f.path;data=await readBytes(path);
+      if(data===null||data&&(old[path]||same(data,f.bytes)))break; // free, the workbook's own, or already this picture
+    }
+    if(path!=f.path){done.beside.push(short(path));moved.push([f.path,path])}
+    if(data&&same(data,f.bytes)){files[path]=checkBytes(data);return}
+    if(data&&old[path]!=checkBytes(data)){ // you've changed it in the folder
+      if(old[path]==checkBytes(f.bytes)){files[path]=old[path];return}
+      const copy=await unused(path,"_edited_"+now);await write(copy,data);done.kept.push(short(copy));
+    }else if(data)await aside(path,data); // an earlier picture that had this name
+    await write(path,f.bytes);done.written++;files[path]=checkBytes(f.bytes);
+  };
+  // pictures first, so the notes can point at the names actually used
   for(const f of out.files){
-    if(!here(f.path))continue;
+    if(!f.pic||!here(f.path))continue;
+    try{await writePicture(f)}catch(e){done.failed.push(short(f.path));keepOld(f.path)}
+  }
+  for(const f of out.files){
+    if(f.pic||!here(f.path))continue;
     try{
       if(f.once){if(await read(f.path)===null){await write(f.path,f.text);done.written++}continue}
+      if(moved.length&&f.path.endsWith(".md")){
+        let body=f.text.slice(0,MARK.exec(f.text).index);
+        moved.forEach(([from,to])=>body=body.split(`(${rel(f.path,from)})`).join(`(${rel(f.path,to)})`));
+        f.text=sign(body,id);
+      }
       // find the workbook's own file, or a free name, never one of yours
       let path,text,who="";
       for(let n=0;;n++){
@@ -1670,16 +2073,20 @@ async function writeFolder(root,out){
       }
       if(text!==f.text){await write(path,f.text);done.written++}
       files[path]=check(f.text);
-    }catch(e){
-      done.failed.push(short(f.path));
-      Object.keys(old).filter(k=>k.startsWith(f.path.replace(/\.\w+$/,""))).forEach(k=>files[k]=old[k]);
-    }
+    }catch(e){done.failed.push(short(f.path));keepOld(f.path)}
   }
   // files it wrote before that no longer belong (a removed or renamed interview, say), if you haven't changed them
   for(const [path,was] of Object.entries(old)){
     if(path in files||BACKUP.test(path)||!here(path))continue;
-    try{const text=await read(path);if(typeof text=="string"&&owner(path,text,id,was)=="clean"){await remove(path);done.removed++}}
-    catch(e){files[path]=was}
+    try{
+      if(/\.(png|jpg)$/.test(path)){
+        // a copy of the project from before it had pictures (an old backup, say) removes none
+        if(!out.p.pictures){files[path]=was;continue}
+        const data=await readBytes(path);if(data&&checkBytes(data)==was){await aside(path,data);await remove(path)}
+        continue;
+      }
+      const text=await read(path);if(typeof text=="string"&&owner(path,text,id,was)=="clean"){await remove(path);done.removed++}
+    }catch(e){files[path]=was}
   }
   // dated backups: a new one whenever your answers have changed, newest 20 kept
   if(here("_workbook/backups/x")){
@@ -1690,11 +2097,11 @@ async function writeFolder(root,out){
         const text=await read(k);if(typeof text=="string"){list.push([k,text]);files[k]=old[k]}
       }
       const last=list[list.length-1];
-      if(!last||answersOf(last[1])!=canon(out.snap.fields)){
+      if(!last||answersOf(last[1])!=content(out.snap)){
         // numbered upwards within a minute, so a newer backup never takes an older one's name
         let n=Math.max(0,...list.map(([k])=>BACKUP.exec(k)).filter(m=>m[1]==now).map(m=>+(m[2]||1))),path;
         do path=named(`_workbook/backups/project_${now}.json`,"",++n);while(await read(path)!==null);
-        await write(path,out.data);list.push([path,out.data]);files[path]=check(out.data);
+        await write(path,out.slim);list.push([path,out.slim]);files[path]=check(out.slim);
       }
       while(list.length>KEEP){
         const [k,text]=list.shift();
@@ -1709,12 +2116,12 @@ async function writeFolder(root,out){
 
 /* A small .zip writer (files stored as they are), so no outside library is needed */
 const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
-function zipBlob(entries){ // [path, text], or [folder/, null]
+function zipBlob(entries){ // [path, text or bytes], or [folder/, null]
   const enc=new TextEncoder(),bytes=(...parts)=>new Uint8Array(parts.flatMap(([n,len])=>Array.from({length:len},(_,i)=>n>>>8*i&255)));
   const d=new Date(),time=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,date=d.getFullYear()-1980<<9|d.getMonth()+1<<5|d.getDate();
   const body=[],index=[];let offset=0;
   entries.forEach(([path,text])=>{
-    const name=enc.encode(path),data=enc.encode(text||"");
+    const name=enc.encode(path),data=text instanceof Uint8Array?text:enc.encode(text||"");
     let crc=~0;data.forEach(x=>crc=CRC[(crc^x)&255]^crc>>>8);crc=~crc>>>0;
     // needs version 2.0, names are UTF-8, not compressed
     const head=[[20,2],[0x800,2],[0,2],[time,2],[date,2],[crc,4],[data.length,4],[data.length,4],[name.length,2],[0,2]];
@@ -1728,13 +2135,14 @@ function zipBlob(entries){ // [path, text], or [folder/, null]
 const codeNote=odd=>odd.length?` A participant code looks like a name, so that file is called ${odd.join(", ")}. Use codes like P1.`:"";
 function downloadZip(out,why=""){
   const name=folderName(out.p);remember(out.p.id,name);
-  const backup={path:`_workbook/backups/project_${stamp(new Date())}.json`,text:out.data};
-  const made=out.files.filter(f=>!f.once).concat(backup);
-  const manifest={path:MANIFEST,text:JSON.stringify({app:"double-diamond",id:out.p.id,files:Object.fromEntries(made.map(f=>[f.path,check(f.text)]))},null,2)};
-  const entries=[[name+"/",null],...DIRS.map(d=>[`${name}/${d}/`,null]),...out.files.concat(backup,manifest).map(f=>[`${name}/${f.path}`,f.text])];
+  const backup={path:`_workbook/backups/project_${stamp(new Date())}.json`,text:out.slim};
+  const real=out.files.filter(f=>!f.pic||f.bytes),gone=out.files.length-real.length;
+  const made=real.filter(f=>!f.once).concat(backup);
+  const manifest={path:MANIFEST,text:JSON.stringify({app:"double-diamond",id:out.p.id,files:Object.fromEntries(made.map(f=>[f.path,f.pic?checkBytes(f.bytes):check(f.text)]))},null,2)};
+  const entries=[[name+"/",null],...DIRS.map(d=>[`${name}/${d}/`,null]),...real.concat(backup,manifest).map(f=>[`${name}/${f.path}`,f.pic?f.bytes:f.text])];
   download(name+".zip",zipBlob(entries));
   out.p.backed=Date.now();persist();say("Zip downloaded ✓");
-  notice(`${why}Downloaded ${name}.zip with your project folders inside. Unzip it where you keep your projects. If you’re asked to replace an older copy, keep both, or changes you made there will be lost.${codeNote(out.odd)}`,true);
+  notice(`${why}Downloaded ${name}.zip with your project folders inside. Unzip it where you keep your projects. If you’re asked to replace an older copy, keep both, or changes you made there will be lost.${gone?` ${gone==1?"One picture isn’t":gone+" pictures aren’t"} in this browser, so ${gone==1?"it isn’t":"they aren’t"} in the zip.`:""}${codeNote(out.odd)}`,true);
 }
 
 /* The button */
@@ -1752,6 +2160,8 @@ function report(done,name,odd){
     done.kept.length&&`You had edited ${done.kept.length==1?"a file":"files"} that needed updating, so your version is kept as ${few(done.kept)}.`,
     done.beside.length&&`You have your own ${done.beside.length==1?"file with a workbook name":"files with workbook names"}, so the workbook uses ${few(done.beside)} instead.`,
     done.removed&&`${n(done.removed,"out-of-date file")} the workbook had written ${done.removed==1?"was":"were"} removed.`,
+    done.back&&`${n(done.back,"picture")} brought back from the folder.`,
+    done.aside&&`${n(done.aside,"removed picture")} moved to _workbook/removed. Delete ${done.aside==1?"it":"them"} there if you don’t want ${done.aside==1?"it":"them"} kept.`,
     done.failed.length&&`Couldn’t write ${few(done.failed)}. Close it if it’s open somewhere, then save again.`
   ].filter(Boolean).join(" ")+codeNote(odd);
 }
@@ -1761,6 +2171,7 @@ async function saveFolder(pickFirst){
   saving=true;$("folder").disabled=true;
   let out;
   try{
+    await picturesReady;
     out=folderFiles();const p=out.p; // read the answers now, before anything can change them
     if(!window.showDirectoryPicker)return downloadZip(out);
     if(pickFirst||!parentDir){if(!await chooseParent())return}
@@ -1773,6 +2184,7 @@ async function saveFolder(pickFirst){
       return notice(`That folder has a newer copy of this project, saved ${when(newer)}. To load it, click Open file and choose _workbook/project_latest.json inside “${name}”. To replace it with what’s here, click Save project folder again.`);
     }
     const done=await writeFolder(root,out);replaceOk="";
+    if(done.back)drawPics();
     if(!done.failed.includes("project_latest.json"))p.backed=Date.now();
     persist();say(`Folder saved ✓ (${new Date().toLocaleTimeString("en-NZ",{hour:"numeric",minute:"2-digit"})})`);
     notice(report(done,name,out.odd),!done.failed.length);
@@ -1813,6 +2225,7 @@ function buildDeck(){
   data.forEach(d=>{
     const s=make2("div",{className:"slide "+d.cls});s.style.setProperty("--sc",d.color);
     s.append(make2("p",{className:"ey",textContent:d.title}),...d.p.map(([cls,text,url])=>{const p=make2("p",{className:cls,textContent:text});if(url)p.append(make2("a",{href:url,target:"_blank",rel:"noopener noreferrer",textContent:"View in Figma"}));return p}));
+    if(d.shots)s.append(slideShots(d.shots));
     s.insertAdjacentHTML("beforeend",where(d));
     stage.append(s);
   });
@@ -1843,12 +2256,13 @@ function present(){
   document.fonts.ready.then(fitSlides);
   deck.requestFullscreen?.().then(()=>full=true).catch(()=>{});
 }
-function slidesPdf(){
+async function slidesPdf(){
   if(!buildDeck())return notice("Fill in some fields first, then download.");
   deck.hidden=false;document.body.classList.add("deckprint");fitSlides();
   const page=make2("style",{textContent:"@page{size:13.333in 7.5in;margin:0}"}),title=document.title;document.head.append(page);
   document.title=(val("brief_name")||"Project")+" – slides";
   addEventListener("afterprint",()=>{page.remove();document.title=title;document.body.classList.remove("deckprint");deck.hidden=true},{once:true});
+  await Promise.all([...deck.querySelectorAll("img")].map(i=>i.decode().catch(()=>{}))); // pictures ready before printing
   print();
 }
 deck.onclick=e=>{if(!e.target.closest("a,button,#notes"))turn(at+1)};
