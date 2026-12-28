@@ -195,6 +195,14 @@ section:focus{outline:0}
 .help:empty{display:none}
 .noguide .help{display:none}
 .opt{color:var(--muted);font-weight:400}
+.coach{margin:14px 0 22px;padding:16px 18px;border-radius:10px;background:var(--wash);font-size:14px;line-height:1.5}
+.noguide .coach{display:none}
+.coach details{margin-top:12px}
+.coach summary{font-weight:600;cursor:pointer}
+.coach dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:7px 16px;margin:10px 0 0}
+.coach dl dt{margin:0;color:var(--muted);font-weight:400}
+.coach dl dd{margin:0;color:var(--ink);font-weight:500}
+.scriptbar{align-items:center;margin-top:18px}
 .tip{margin-top:8px;padding:10px 14px;border-radius:8px;background:var(--wash);font-size:14px;font-weight:400;line-height:1.5}
 /* Empty fields are tinted blanks; once written, they turn white like ink on the page */
 :is(input:not([type=checkbox]),textarea,select){width:100%;max-width:100%;margin-top:8px;padding:9px 12px;border:1px solid var(--rule);border-bottom:1.5px solid var(--edge);border-radius:8px 8px 4px 4px;background:var(--field);font-size:15.5px;line-height:1.5;transition:background-color .15s,border-color .15s}
@@ -463,7 +471,7 @@ dd{margin:0;color:var(--muted)}
   section+section{margin-top:28pt}
   .stagehead{break-inside:avoid;break-after:avoid}
   .stagehead h2{font-size:24pt}
-  #sheet :is(.pills,.lead,.methods,.help,.tip,.i,button:not(.thumb),.drop,.notes,.ihead,#icount,[data-codes],.rec>:not(.print),[data-card]:not(:has(.card))){display:none!important} /* workbook only: slides reuse some class names */
+  #sheet :is(.pills,.lead,.methods,.help,.tip,.i,button:not(.thumb),.drop,.notes,.ihead,#icount,#scriptnote,.coach,[data-codes],.rec>:not(.print),[data-card]:not(:has(.card))){display:none!important} /* workbook only: slides reuse some class names */
   .block{margin-top:16pt;padding-top:10pt;break-inside:auto}
   .block.cp{margin-top:16pt;padding:10pt 12pt}
   .bhead{break-after:avoid}
@@ -634,7 +642,7 @@ f:[fg("fig_define","Define stage Figma link"),t("define_themes","Affinity map th
 {id:"develop",name:"Develop",intro:"Go wide again. Explore, prototype and test.",
 m:["Crazy 8s: to get many ideas fast. 15 minutes.","Impact and effort matrix: to choose what to try. 1 hour.","User flows: to check the steps before screens. 2–4 hours.","Paper prototype: to test a concept cheaply. Half a day.","Usability test, about 5 users: to find major problems. 2–4 days."],
 ck:["More than one concept was explored","Real users tested the prototype","Serious problems are fixed or logged"],
-f:[fg("fig_develop","Develop stage Figma link"),t("develop_ideas","Ideas","List everything, including the odd ones"),t("develop_rank","Prioritisation","Quick wins, big bets, not now"),s("develop_2","Chosen concept","We chose ___ because it ___."),r("develop_log","Decision log","Date|Decision|Reason|Who agreed"),t("develop_flow","User flows"),fg("fig_flows","User flows Figma link"),fg("fig_wire","Wireframes Figma link"),r("develop_proto","Prototype versions","Link or notes|Version|What changed"),fg("fig_proto","Prototype Figma link"),r("develop_tasks","Usability test plan","Task|Success criteria"),t("deliver_plan","Test plan notes","Participant types, format, schedule"),t("deliver_results","Test results"),t("deliver_changes","Changes made")]},
+f:[fg("fig_develop","Develop stage Figma link"),t("develop_ideas","Ideas","List everything, including the odd ones"),t("develop_rank","Prioritisation","Quick wins, big bets, not now"),s("develop_2","Chosen concept","We chose ___ because it ___."),r("develop_log","Decision log","Date|Decision|Reason|Who agreed"),t("develop_flow","User flows"),fg("fig_flows","User flows Figma link"),fg("fig_wire","Wireframes Figma link"),r("develop_proto","Prototype versions","Link or notes|Version|What changed"),fg("fig_proto","Prototype Figma link"),r("develop_tasks","Usability test plan","Task|Success criteria"),t("deliver_plan","Test plan notes","Participant types, format, schedule"),t("script_intro","Welcome"),t("script_warm","Warm-up questions"),r("script_tasks","Tasks to read out","Say this|Watch for|Ask afterwards"),t("script_end","Final questions"),t("script_close","Thank you and close"),t("deliver_results","Test results"),t("deliver_changes","Changes made")]},
 {id:"deliver",name:"Deliver",intro:"Narrow down. Refine, check and ship.",
 m:["Accessibility audit: before handoff. 1–2 days.","Design QA: to compare the build with designs. 1 day per release.","Handoff walkthrough: to settle developer questions. 1 hour.","A/B test: to compare live options with enough traffic. 2+ weeks.","Retrospective: to capture lessons. 1 hour."],
 ck:["Accessibility check is complete","Developers have what they need","Launch measures have an owner"],
@@ -683,6 +691,11 @@ develop_log:["A record of key decisions so no one asks ‘why did we do this?’
 develop_flow:["The path a user takes through the screens to finish a task.","Sign up, import data, invite a teammate, see a report.","Map the happy path first, then errors and edge cases."],
 develop_proto:["Each version of your testable model.","Figma prototype link|v2|Mid-fidelity","Test early with low fidelity; it’s cheaper to change."],
 develop_tasks:["The tasks people will try and how you’ll know they succeeded.","Set up your account and see a report|Finishes in under 5 minutes without help","5 participants usually find most of the big problems."],
+script_intro:["What you say before the test starts.","Thanks for helping. We’re testing the website, not you, so you can’t get anything wrong.","Cover why you’re testing, that they can stop at any time, and permission to record. Ask them to think out loud."],
+script_warm:["Easy questions about their real life, before they see the design.","How do you usually set up a new tool at work?","Ask about what they’ve done, not what they might do."],
+script_tasks:["Give people a goal, not instructions, then stay quiet.","Imagine you’ve just signed up and want your first report. Show me what you’d do.|Do they find the checklist?|What did you expect to happen there?","Don’t use words that are on the buttons, or you’ll give the answer away. If they ask for help, say “What would you do if I weren’t here?”"],
+script_end:["What you ask once the tasks are done.","What was the hardest part? What would stop you using this?","To learn about price, ask what they pay for now to solve this. “Would you pay for it?” mostly gets a polite yes."],
+script_close:["How you finish.","Is there anything I should have asked? Thank you. I’ll send your voucher today.","Say what happens next, and write your notes straight away."],
 deliver_plan:["Who you’ll test with, how and when.","5 recent trial users, 30-minute video calls."],
 deliver_results:["What happened in testing.","4 of 5 finished setup. 3 missed the invite button."],
 deliver_changes:["What you changed after testing.","Moved the invite button into the checklist."],
@@ -905,7 +918,11 @@ function sampleData(){
   develop_flow:"1. Enter plate, confirm car and see price. 2. Driver details. 3. Choose cover and finish. Error path: plate not found, so enter the car manually.",
   develop_proto:r(F+"proto/SAMPLE/quote-v1|v1|Paper flow redrawn in Figma",F+"proto/SAMPLE/quote-v2|v2|Price panel explains changes"),
   develop_tasks:r("Get a quote for your car|Done in under 3 minutes, no help","Fix a wrong driver detail|Finds Edit without prompting","Say why the price changed|Gives the correct reason"),
-  deliver_plan:"5 recent quoters, 30-minute moderated sessions on their own phones.",deliver_results:"5 participants: task 1 passed by 5 of 5, task 2 by 2 of 5, task 3 by 4 of 5.",deliver_changes:"Moved Edit next to each answer and listed what changed under the price.",
+  deliver_plan:"5 recent quoters, 30-minute moderated sessions on their own phones.",
+  script_intro:"Thanks for helping. We’re testing the quote form, not you, so you can’t get anything wrong. Please think out loud as you go. Is it OK if I record? You can stop at any time.",script_warm:l("When did you last get a car insurance quote?","What did you do first?"),
+  script_tasks:r("Your insurance is due next week. Show me how you’d find out what it would cost.|Do they trust the plate lookup?|What did you expect to see there?","You notice the driver’s age is wrong. Show me what you’d do.|Do they find Edit without help?|How easy was that to spot?","The price has just gone up. Tell me what you think happened.|Can they explain the change?|How do you feel about that price?"),
+  script_end:l("What was the hardest part?","What would stop you finishing this at home?"),script_close:"Is there anything I should have asked? Thank you. Your voucher will arrive today.",
+deliver_results:"5 participants: task 1 passed by 5 of 5, task 2 by 2 of 5, task 3 by 4 of 5.",deliver_changes:"Moved Edit next to each answer and listed what changed under the price.",
   deliver_solution:"A 3-step quote with number plate lookup and the price shown upfront.",a11y_contrast:"1",a11y_focus:"1",a11y_labels:"1",a11y_target:"1",a11y_notes:"Raised hint text contrast and announced price updates to screen readers.",
   deliver_handoff:"Specs in Figma Dev Mode, error states on the Handoff page, copy in the content doc.",deliver_4_0:"quote completion rose from 38% to 47%",deliver_4_1:"4 weeks of analytics",
   deliver_launch:"Completion 38% to 47% after 4 weeks, short of the 50% target. Quote-related calls down 12%.",deliver_next:"Test save and resume, and plate lookup for motorbikes.",deliver_reflect:"Involve the pricing and call centre teams earlier.",
@@ -983,7 +1000,7 @@ const PARTS={
   brief:{brief_name:"The project",define_limits:"Limits and people",brief_ask:"Brief and goals"},
   discover:{fig_discover:"Stage board",sec_plan:"",consent:"",sec_int:"",sec_more:"",discover_map:"Stakeholders and competitors",discover_findings:"Raw findings"},
   define:{fig_define:"Affinity map",define_insights:"Key insights",define_persona:"Who it’s for",define_journey:"Current-state journey map",define_2:"Problem and How might we",define_principles:"Design principles"},
-  develop:{fig_develop:"Ideas and concepts",develop_log:"Decision log",develop_flow:"Flows and prototypes",develop_tasks:"Usability testing"},
+  develop:{fig_develop:"Ideas and concepts",develop_log:"Decision log",develop_flow:"Flows and prototypes",develop_tasks:"Usability test plan",script_intro:"User testing script",deliver_results:"Test results"},
   deliver:{fig_deliver:"Final solution",a11y:"",deliver_handoff:"Handoff",deliver_4:"Launch results",deliver_next:"Reflection"}};
 const HALF=new Set(["plan_num"]);
 
@@ -1025,6 +1042,11 @@ form.innerHTML=S.map(stage).join("");
 ["discover_findings","define_insights"].forEach(k=>form.querySelector(`[data-k="${k}"],[data-rows="${k}"]`).closest(".group").insertAdjacentHTML("beforeend",`<div class="note" data-codes="${k}"></div>`));
 form.querySelector('[data-add="int_log"]').insertAdjacentHTML("afterend",'<span class="note" id="icount" role="status"></span>');
 const box=k=>form.querySelector(`[data-rows="${k}"]`);
+// Lines to use in the moment. They show in Guide mode and go into the copied script.
+const SAYWHEN=[["They go quiet","What are you thinking right now?"],["They ask “What do I do?”","What would you do if I weren’t here?"],["They ask “Is this right?”","What makes you unsure?"],["They get stuck","What were you hoping to find? Give it about a minute, then move to the next task."],["They say “It’s nice”","What makes you say that?"],["They say “I’d add a…”","What would that help you do?"],["They say sorry","You’re doing fine. This shows us what to fix."],["They go off topic","That’s useful, thank you. Let’s go back to the task."]];
+const NOTTHIS=[["Do you like it?","How would you describe this to a friend?"],["Was that easy?","How was that for you?"],["Click the blue button.","What would you do next?"],["Would you use this?","When did you last need something like this?"]];
+$("script_intro").closest(".fields").insertAdjacentHTML("beforebegin",`<div class="coach"><p><b>How to run it.</b> Read your welcome, ask the warm-up, then give one task at a time. After each task, count to five before you speak. You’re there to watch, not to explain or defend the design.</p><details open><summary>What to say when…</summary><dl>${SAYWHEN.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></details><details><summary>Say this, not that</summary><dl>${NOTTHIS.map(([a,b])=>`<dt><s>${a}</s></dt><dd>${b}</dd>`).join("")}</dl></details></div>`);
+$("script_close").closest(".fields").insertAdjacentHTML("afterend",'<div class="bar scriptbar"><button type="button" id="scriptstart">Write a starter script</button><button type="button" id="scriptcopy">Copy script</button><span class="note" id="scriptnote" role="status"></span></div>');
 
 /* ---------- The double diamond map (these are the tabs) ---------- */
 const TABS=S.map(g=>g.id);
@@ -1292,7 +1314,7 @@ function applyLean(){
 $("lean").onchange=e=>{cur.lean=e.target.checked?1:0;applyLean();view(allView?"all":cur.tab);paint();save(cur)};
 $("guide").onchange=e=>{cur.guide=e.target.checked?1:0;form.querySelectorAll("[data-rows]").forEach(draw);applyGuide();save(cur)};
 $("gotit").onclick=()=>{cur.intro=0;applyGuide();save(cur);$("guide").focus()};
-$("glossary").querySelector("dl").innerHTML=[["Double Diamond","A design process that widens then narrows twice: first on the problem, then on the solution."],["Stakeholder","Anyone who can influence the work or is affected by it."],["Persona","A research-based description of a type of user."],["Jobs-to-be-done","What someone is trying to achieve when they use a product."],["Affinity map","Notes grouped by similarity to reveal themes."],["Insight","An explanation of why people behave as they do, backed by evidence."],["Journey map","A picture of a user’s steps, thoughts and feelings over time."],["How might we","A problem phrased as an open question to spark ideas."],["User flow","The path through screens to complete a task."],["Wireframe","A simple layout sketch of a screen without visual styling."],["Prototype","A testable model of a design."],["Fidelity","How close a prototype is to the finished product."],["Usability test","Watching people try tasks to find where they struggle."],["WCAG","Web Content Accessibility Guidelines, the standard for accessible web content."],["Handoff","Giving developers what they need to build the design."],["KPI","Key performance indicator: a number that tracks success."]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("");
+$("glossary").querySelector("dl").innerHTML=[["Double Diamond","A design process that widens then narrows twice: first on the problem, then on the solution."],["Stakeholder","Anyone who can influence the work or is affected by it."],["Persona","A research-based description of a type of user."],["Jobs-to-be-done","What someone is trying to achieve when they use a product."],["Affinity map","Notes grouped by similarity to reveal themes."],["Insight","An explanation of why people behave as they do, backed by evidence."],["Journey map","A picture of a user’s steps, thoughts and feelings over time."],["How might we","A problem phrased as an open question to spark ideas."],["User flow","The path through screens to complete a task."],["Wireframe","A simple layout sketch of a screen without visual styling."],["Prototype","A testable model of a design."],["Fidelity","How close a prototype is to the finished product."],["User testing script","What you say and ask in a test, written down so every session runs the same way."],["Usability test","Watching people try tasks to find where they struggle."],["WCAG","Web Content Accessibility Guidelines, the standard for accessible web content."],["Handoff","Giving developers what they need to build the design."],["KPI","Key performance indicator: a number that tracks success."]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("");
 $("glink").onclick=()=>$("glossary").showModal();
 
 /* ---------- Saving as you type ---------- */
@@ -1342,6 +1364,33 @@ S.slice(1).forEach(g=>{
   btn.onclick=()=>{const open=[...btn.closest(".cp").querySelectorAll("input[type=checkbox]")].filter(c=>!c.checked);if(!open.length)return;btn.closest(".act").querySelector(".note").textContent=`Tick the ${open.length==1?"last check":open.length+" checks"} above first, once ${open.length==1?"it’s":"they’re"} true.`;open[0].focus()};
 });
 form.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.tagName=="TEXTAREA"&&e.target.closest(".madlib"))e.preventDefault();if(e.key!="Escape")return;const b=e.target.closest(".group")?.querySelector(".i[aria-expanded=true]");if(b){b.click();b.focus()}});
+
+/* ---------- User testing script ---------- */
+// Fills the empty boxes only, using the tasks in the test plan
+$("scriptstart").onclick=()=>{
+  const tasks=rows("develop_tasks").filter(o=>(o[0]||"").trim()),name=val("brief_name").replace(/^SAMPLE – /,"");
+  const starter={
+    script_intro:`Thanks for helping today. We’re testing ${name?"“"+name+"”":"a design"}, not you, so you can’t get anything wrong.\nPlease think out loud as you go: tell me what you’re looking at and what you expect to happen.\nIt’ll take about 30 minutes and you can stop at any time.\nIs it OK if I record this? Only the project team will see it.`,
+    script_warm:"Tell me a bit about yourself and what you do.\nWhen did you last do something like this? How did it go?",
+    script_end:"What was the easiest part? What was the hardest?\nWhat would stop you using this?\nHow do you solve this now, and what does it cost you?",
+    script_close:"Is there anything I should have asked?\nThank you, that’s really helpful. Here’s what happens next."};
+  let n=0;
+  Object.entries(starter).forEach(([k,v])=>{if(val(k))return;const e=$(k);e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));n++});
+  if(!rows("script_tasks").some(o=>Object.values(o).some(x=>(x||"").trim()))){
+    const low=x=>/^[A-Z][a-z]/.test(x)?x[0].toLowerCase()+x.slice(1):x;
+    cur.fields.script_tasks=tasks.length?tasks.map(o=>({0:`Imagine you want to ${low(o[0].trim().replace(/[.]+$/,""))}. Show me what you’d do.`,1:(o[1]||"").trim(),2:"What did you expect to happen there?"})):[{0:"Imagine you’ve just opened this for the first time. Show me what you’d do first.",1:"Where do they look or click first?",2:"What did you expect to happen there?"}];
+    draw(box("script_tasks"));n++;edited();
+  }
+  $("scriptnote").textContent=!n?"Every part already has something in it, so nothing was changed.":tasks.length?"Starter added, using the tasks in your test plan. Change it to sound like you.":"Starter added. Change it to sound like you.";
+};
+function scriptText(){
+  const part=(h,x)=>x?`${h.toUpperCase()}\n${x}`:"";
+  const tasks=rows("script_tasks").filter(o=>[0,1,2].some(j=>(o[j]||"").trim())).map((o,n)=>[`Task ${n+1}`,...["Say","Watch for","Ask afterwards"].map((l,j)=>(o[j]||"").trim()&&`${l}: ${o[j].trim()}`)].filter(Boolean).join("\n")).join("\n\n");
+  const body=[part("Welcome",val("script_intro")),part("Warm-up",val("script_warm")),part("Tasks",tasks),part("Final questions",val("script_end")),part("Close",val("script_close"))].filter(Boolean);
+  if(body.length)body.push(part("What to say when",SAYWHEN.map(([a,b])=>`${a}: ${b}`).join("\n")));
+  return body.length?[`User testing script: ${val("brief_name")||"Untitled project"}`,...body].join("\n\n"):"";
+}
+$("scriptcopy").onclick=e=>{const x=scriptText();if(x)copy(x,e.target);else $("scriptnote").textContent="Write something first, or use the starter script."};
 
 /* ---------- Projects ---------- */
 function pick(){
@@ -1627,7 +1676,8 @@ function movePicture(x,step){
   (same.disabled?li.querySelector(`[data-move="${-step}"]`):same).focus();
 }
 Object.entries(SLOTS).forEach(([key,[,,about]])=>{
-  const block=form.querySelector(`[data-k="${key}"],[data-k="${key}_0"],[data-rows="${key}"]`).closest(".block");
+  const at=key=="develop_tasks"?"deliver_results":key; // testing pictures sit with the results
+  const block=form.querySelector(`[data-k="${at}"],[data-k="${at}_0"],[data-rows="${at}"]`).closest(".block");
   block.dataset.slot=key;
   block.insertAdjacentHTML("beforeend",`<div class="pics"><ul class="shots" data-pics="${key}" hidden></ul><div class="addpics"><button type="button" class="add" data-addpic="${key}" title="You can also drop files onto this section, or paste a screenshot while you’re in it" aria-label="Add pictures to ${block.dataset.title}">Add pictures</button><input type="file" accept="image/*" multiple hidden><span class="help">${about}</span></div></div>`);
 });
@@ -1824,6 +1874,7 @@ const SECTIONS=[
   ["03_develop/decision-log","Decision log","develop_log"],
   ["03_develop/user-flows/user-flows","User flows","develop_flow fig_flows"],
   ["03_develop/wireframes-prototypes/wireframes-and-prototypes","Wireframes and prototypes","develop_proto fig_proto fig_wire"],
+  ["03_develop/usability-testing/user-testing-script","User testing script","script_intro script_warm script_tasks script_end script_close"],
   ["03_develop/usability-testing/usability-testing","Usability testing","develop_tasks deliver_plan deliver_results deliver_changes"],
   ["04_deliver/final-designs/final-solution","Final solution","deliver_solution fig_deliver fig_system"],
   ["04_deliver/final-designs/accessibility-check","Accessibility check (WCAG 2.2 AA)","a11y_contrast a11y_focus a11y_labels a11y_target a11y_notes"],
