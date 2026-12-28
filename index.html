@@ -86,10 +86,10 @@ button.danger{color:var(--ui-discover)}
 #savestate{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:4px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 #saved{display:none}
 .switch{display:flex;align-items:center;gap:8px;margin-right:4px;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}
-#guide{appearance:none;position:relative;width:34px;height:20px;margin:0;border:0;border-radius:10px;background:var(--edge);cursor:pointer}
-#guide::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
-#guide:checked{background:var(--ink)}
-#guide:checked::after{transform:translateX(14px);background:var(--sheet)}
+:is(#guide,#lean){appearance:none;position:relative;width:34px;height:20px;margin:0;border:0;border-radius:10px;background:var(--edge);cursor:pointer}
+:is(#guide,#lean)::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+:is(#guide,#lean):checked{background:var(--ink)}
+:is(#guide,#lean):checked::after{transform:translateX(14px);background:var(--sheet)}
 #top button{white-space:nowrap}
 .sep{width:1px;height:24px;margin:0 4px;background:var(--rule)}
 #tofile.due::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--due);vertical-align:1px}
@@ -150,6 +150,8 @@ button.danger{color:var(--ui-discover)}
 #backup{margin-top:10px;color:var(--muted);font-size:12.5px;line-height:1.45}
 #backup:empty{display:none}
 #backup.warn{margin-inline:-10px;padding:8px 10px;border-radius:8px;background:var(--warnbg);color:var(--warn);font-weight:500}
+#leanbox{margin-top:16px;padding:0 10px}
+#leannote{margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.45}
 .raillinks{display:grid;justify-items:start;margin-top:12px}
 .raillinks button{text-align:left;background:none;border-color:transparent;color:var(--link);font-weight:500}
 
@@ -192,6 +194,7 @@ section:focus{outline:0}
 .help{margin-top:2px;color:var(--muted);font-size:14px;line-height:1.5}
 .help:empty{display:none}
 .noguide .help{display:none}
+.opt{color:var(--muted);font-weight:400}
 .tip{margin-top:8px;padding:10px 14px;border-radius:8px;background:var(--wash);font-size:14px;font-weight:400;line-height:1.5}
 /* Empty fields are tinted blanks; once written, they turn white like ink on the page */
 :is(input:not([type=checkbox]),textarea,select){width:100%;max-width:100%;margin-top:8px;padding:9px 12px;border:1px solid var(--rule);border-bottom:1.5px solid var(--edge);border-radius:8px 8px 4px 4px;background:var(--field);font-size:15.5px;line-height:1.5;transition:background-color .15s,border-color .15s}
@@ -553,6 +556,7 @@ dd{margin:0;color:var(--muted)}
   <aside id="rail" aria-label="On this page">
     <ul id="toc"></ul>
     <div id="progress"><p id="overall"></p><p id="backup"></p></div>
+    <div id="leanbox"><label class="switch"><input type="checkbox" role="switch" id="lean" aria-describedby="leannote"> Short version</label><p id="leannote">Essentials only, for small or fast projects. Anything you’ve written stays.</p></div>
     <div class="raillinks">
       <button type="button" id="figmabtn" aria-haspopup="dialog"><span id="count">Figma files (0)</span></button>
       <button type="button" id="viewall">View all stages</button>
@@ -561,7 +565,7 @@ dd{margin:0;color:var(--muted)}
   </aside>
   <div id="sheet">
     <div id="printhead"><p class="t" id="ptitle"></p><p class="m" id="pmeta"></p></div>
-    <div id="welcome" hidden><p>The Double Diamond has four stages. In the first diamond you explore the problem (Discover) and then narrow it down (Define). In the second diamond you explore solutions (Develop) and then narrow them down (Deliver). Widen, then narrow, twice. Don’t jump to solutions before you’ve defined the problem.</p><button type="button" id="gotit" class="primary">Got it</button></div>
+    <div id="welcome" hidden><p>The Double Diamond has four stages. In the first diamond you explore the problem (Discover) and then narrow it down (Define). In the second diamond you explore solutions (Develop) and then narrow them down (Deliver). Widen, then narrow, twice. Don’t jump to solutions before you’ve defined the problem. The grey examples come from different projects, so write your own in their place.</p><button type="button" id="gotit" class="primary">Got it</button></div>
     <fieldset id="form" disabled></fieldset>
     <div id="foot"><button type="button" id="prev"></button><button type="button" id="next" class="hue"></button></div>
   </div>
@@ -614,7 +618,7 @@ dd{margin:0;color:var(--muted)}
 <dialog id="picdlg" aria-label="Picture"><img id="picbig" alt=""><p id="piccap"></p><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="glossary" aria-labelledby="gh"><div class="dhead"><h2 id="gh">Glossary</h2><form method="dialog"><button class="quiet">Close glossary</button></form></div><dl></dl></dialog>
 <dialog id="case" aria-labelledby="ch"><h2 id="ch">Case study</h2><p class="note">Built from what you’ve written. Check you have permission to share client details before publishing, and that pictures show no faces, names or email addresses.</p><p class="note warn" id="nonum"></p><div class="bar"><label class="check"><input type="checkbox" id="csrec"> Include recording details</label></div><div class="bar"><button type="button" id="csmd" class="primary">Export Markdown</button><button type="button" id="cscopy">Copy Markdown</button><button type="button" id="csrich">Copy as formatted text</button><button type="button" id="csclose">Close</button></div><div id="preview"></div><details><summary>Show Markdown</summary><textarea id="csraw" readonly rows="10" aria-label="Case study Markdown"></textarea></details></dialog>
-<dialog id="first" aria-labelledby="fh"><h2 id="fh">Bring your work across</h2><p>Choose the JSON backup you exported from the Claude workbook. You can also do this later with Open file.</p><div class="bar"><button type="button" id="firstopen" class="primary">Choose backup file</button><button type="button" onclick="this.closest('dialog').close()">Start without a backup</button></div></dialog>
+<dialog id="first" aria-labelledby="fh"><h2 id="fh">Plan a UX project, step by step</h2><p>Work from a brief to a finished design, then turn your answers into a case study or slides. Your work stays in this browser unless you save a file.</p><p>Short on time, money or people? The short version keeps only the essentials. You can switch at any time.</p><div class="bar"><button type="button" id="firstnew" class="primary">Start a new project</button><button type="button" id="firstlean">Start the short version</button></div><div class="bar"><button type="button" id="firstsample" class="quiet">See a finished sample</button><button type="button" id="firstopen" class="quiet">Open a saved file</button></div></dialog>
 <script>
 const t=(k,l,h="")=>["t",k,l,h], i=(k,l,h="")=>["i",k,l,h], s=(k,l,x)=>["s",k,l,x], r=(k,l,c,h="")=>["r",k,l,c,h], c=(k,l)=>["c",k,l], fg=(k,l)=>["f",k,l];
 const S=[
@@ -643,82 +647,84 @@ const KEY="dd-projects",LAST="dd-last",blank=()=>({id:Date.now().toString(36)+Ma
 const area=a=>`<textarea ${a}></textarea><div class="print"></div>`;
 // key: [what this is, example (| splits blanks or columns), tip]
 const H={
-brief_name:["A short name you’ll recognise later.","Online car quote redesign"],
-brief_client:["Who the work is for.","Turners, car insurance team."],
-brief_role:["What you’re responsible for.","Lead UX designer: research, wireframes, testing."],
-brief_team:["Who is working on it.","1 PM, 2 developers, 1 content designer."],
-brief_when:["When it starts, ends and has milestones.","6 weeks, ending 14 Mar 2027."],
-define_limits:["Limits you must work within.","Must use the existing design system. No backend changes."],
-brief_budget:["Money available for the work.","$5k for research incentives.","Leave blank if unknown, but ask."],
-brief_stake:["People who can approve, block or are affected by the work.","Head of Digital (approves), Call centre team (affected)."],
-brief_ask:["What you were asked to do, and why now.","Redesign the quote form before the March campaign."],
-brief_goal:["What the business wants to change.","Increase online quote completions."],
-define_success:["The numbers that show it worked.","Quote completion from 38% to 50%.","If you can’t measure it, it’s a hope, not a goal."],
-discover_0:["What you want to learn, about whom, and why.","first-time buyers|get a quote|make it easier"],
-discover_questions:["What you need to find out.","Why do people abandon the quote form?","Write 3–5 questions. Every research activity should answer at least one."],
-discover_assume:["Things you believe but haven’t proven.","users quit because of price|High|Exit survey + 5 interviews","Test the riskiest assumptions first."],
-discover_methods:["How you did the research.","6 user interviews, analytics review, Hotjar recordings."],
-discover_people:["Who you researched with.","Started a quote last month, ages 25–60|6","Never record names, emails or personal details here."],
-discover_map:["Who has influence and interest in the project.","Head of Digital|High|High","Talk to high-influence stakeholders early so there are no surprises later."],
-discover_comp:["How others solve similar problems. Competitors are in your industry; comparators are outside it but solve something similar.","AA Insurance|Shows the price on step 2|Asks for details early","For comparators, look for things like Airbnb showing the total price upfront."],
-discover_findings:["What you saw and heard, before interpreting it.","‘I didn’t know if the price would change.’ (P3)","Write facts and quotes, not opinions. Tag each with the participant number."],
-discover_pains:["Where people struggle or give up.","Can’t find the car’s model code."],
-define_themes:["Group similar findings onto sticky notes, then name each group.","Trust in pricing: 6 of 8 users doubted the quote was final.","Do the sorting in FigJam and list only the final themes here."],
+brief_name:["A short name you’ll recognise later.","Restaurant website refresh"],
+brief_client:["Who the work is for.","Rata Kitchen, a family restaurant."],
+brief_role:["What you’re responsible for.","Web designer: research, design and build."],
+brief_team:["Who is working on it.","Me, the owner and a photographer."],
+brief_when:["When it starts, ends and has milestones.","3 weeks, launching 14 Mar 2027."],
+define_limits:["Limits you must work within.","Staff must be able to update the menu. No paid plugins."],
+brief_budget:["Money available for the work.","$500, including photos.","Leave blank if unknown, but ask."],
+brief_stake:["People who can approve, block or are affected by the work.","Owner (approves), front-of-house staff (take bookings)."],
+brief_ask:["What you were asked to do, and why now.","Build a website with a menu and table bookings before winter."],
+brief_goal:["What the business wants to change.","Fewer phone bookings during service."],
+define_success:["The numbers that show it worked.","20 online bookings in the first month.","If you can’t measure it, it’s a hope, not a goal. No numbers yet? Pick one thing you can count, such as bookings, sign-ups or calls."],
+discover_0:["What you want to learn, about whom, and why.","dog owners|find and book a groomer|make booking quicker"],
+discover_questions:["What you need to find out.","How do owners choose a groomer?","Write 3–5 questions. Every research activity should answer at least one."],
+discover_assume:["Things you believe but haven’t proven.","owners phone because they can’t see prices|High|5 short interviews","Test the riskiest assumptions first."],
+discover_methods:["How you did the research.","5 phone interviews, a Google Forms survey, app store reviews."],
+discover_people:["Who you researched with.","Booked a groomer in the last 3 months|5","Never record names, emails or personal details here."],
+discover_map:["Who has influence and interest in the project.","Groomers|High|High","Talk to high-influence stakeholders early so there are no surprises later."],
+discover_comp:["How others solve similar problems. Competitors are in your industry; comparators are outside it but solve something similar.","A vet booking app|Shows free times first|Hides the price until the end","For comparators, look for things like Airbnb showing the total price upfront."],
+discover_findings:["What you saw and heard, before interpreting it.","‘I rang three places before anyone picked up.’ (P3)","Write facts and quotes, not opinions. Tag each with the participant number."],
+discover_pains:["Where people struggle or give up.","Can’t see prices or free times."],
+define_themes:["Group similar findings onto sticky notes, then name each group.","Trust in the food: 6 of 8 students asked how old it was.","Do the sorting in FigJam and list only the final themes here."],
 fig_affinity:["A link to the board where you sorted your findings.","https://www.figma.com/board/…","Starts with figma.com/board/."],
-define_insights:["The ‘why’ behind a theme.","Users don’t trust online prices because past quotes changed at checkout|P2, P3, P6","An insight explains behaviour. Always link it to evidence."],
-define_persona:["A persona describes a type of user; a job-to-be-done describes what they’re trying to get done.","When my rego is due, I want a quick quote so I can compare before the weekend.","Base these on research, not guesses."],
-define_journey:["The steps a user takes today, with what they think and feel at each one.","3, vehicle details|Looks for the model code|Frustrated|Doesn’t know the code","Mark the lowest points; that’s where to focus."],
-define_2:["Who has the problem, what it is and why it matters.","First-time buyers|trust the quoted price|it has changed at checkout before","No solutions in here."],
-define_3:["The problem rewritten as an open question that invites ideas.","make the price feel certain|first-time buyers|they finish the quote","Not too broad (‘fix insurance’) and not too narrow (‘add a price banner’)."],
-define_hmw:["Other open questions worth exploring.","How might we make the price feel certain from the start?"],
-define_principles:["3–5 rules to guide decisions.","Show the price early. Ask only what we need."],
-develop_ideas:["Every possible solution you can think of.","Price preview, saved progress, plate lookup.","Aim for quantity first. Judge later."],
-develop_rank:["Which ideas to try first.","Now: plate lookup. Later: saved progress."],
-develop_2:["The idea you picked and why.","plate lookup|removes the hardest step and tested well in sketches"],
-develop_log:["A record of key decisions so no one asks ‘why did we do this?’ later.","12 Feb 2026|Dropped saved progress|Low impact in testing|PM"],
-develop_flow:["The path a user takes through the screens to finish a task.","Plate, details, price, buy.","Map the happy path first, then errors and edge cases."],
+define_insights:["The ‘why’ behind a theme.","Students turn down free food because they can’t tell if it’s safe|P2, P3, P6","An insight explains behaviour. Always link it to evidence."],
+define_persona:["A persona describes a type of user; a job-to-be-done describes what they’re trying to get done.","When I’ve cooked too much, I want to offer it nearby so it doesn’t go to waste.","Base these on research, not guesses."],
+define_journey:["The steps a user takes today, with what they think and feel at each one.","3, reads the post|Looks for when it was cooked|Unsure|No date or ingredients","Mark the lowest points; that’s where to focus."],
+define_2:["Who has the problem, what it is and why it matters.","Students in shared flats|tell if shared food is safe|posts rarely say when it was cooked","No solutions in here."],
+define_3:["The problem rewritten as an open question that invites ideas.","make shared food feel safe|students|they say yes to a meal","Not too broad (‘end food waste’) and not too narrow (‘add a date label’)."],
+define_hmw:["Other open questions worth exploring.","How might we show how fresh a meal is at a glance?"],
+define_principles:["3–5 rules to guide decisions.","Show freshness first. Ask only what we need."],
+develop_ideas:["Every possible solution you can think of.","Setup checklist, sample data, welcome call.","Aim for quantity first. Judge later."],
+develop_rank:["Which ideas to try first.","Now: setup checklist. Later: welcome call."],
+develop_2:["The idea you picked and why.","a setup checklist|gets people to a first result and tested well in sketches"],
+develop_log:["A record of key decisions so no one asks ‘why did we do this?’ later.","12 Feb 2027|Dropped the welcome call|Too slow to run for every trial|PM"],
+develop_flow:["The path a user takes through the screens to finish a task.","Sign up, import data, invite a teammate, see a report.","Map the happy path first, then errors and edge cases."],
 develop_proto:["Each version of your testable model.","Figma prototype link|v2|Mid-fidelity","Test early with low fidelity; it’s cheaper to change."],
-develop_tasks:["The tasks people will try and how you’ll know they succeeded.","Get a quote for your car|Completes in under 3 minutes without help","5 participants usually find most of the big problems."],
-deliver_plan:["Who you’ll test with, how and when.","5 recent buyers, 30-minute video calls."],
-deliver_results:["What happened in testing.","4 of 5 completed. 3 missed the edit button."],
-deliver_changes:["What you changed after testing.","Moved edit button next to each answer."],
-deliver_solution:["What you’re shipping.","3-step quote with plate lookup and upfront price."],
+develop_tasks:["The tasks people will try and how you’ll know they succeeded.","Set up your account and see a report|Finishes in under 5 minutes without help","5 participants usually find most of the big problems."],
+deliver_plan:["Who you’ll test with, how and when.","5 recent trial users, 30-minute video calls."],
+deliver_results:["What happened in testing.","4 of 5 finished setup. 3 missed the invite button."],
+deliver_changes:["What you changed after testing.","Moved the invite button into the checklist."],
+deliver_solution:["What you’re shipping.","A 3-step clinic booking page with prices and free times upfront."],
 a11y:["Making sure people with disabilities can use it.","","Check colour contrast, that everything works with a keyboard, that every field has a label, and that buttons are big enough to tap."],
 a11y_notes:["Issues found and how you fixed them.","Raised grey text contrast to 4.5:1."],
 deliver_handoff:["What developers need to build it correctly.","Specs in Figma Dev Mode, error states on page ‘Handoff’, copy in the content doc."],
-deliver_4:["The headline outcome and its evidence.","quote completion rose to 47%|4 weeks of analytics"],
-deliver_launch:["What you measure after launch, and what happened.","Quote completion 38% → 47% after 4 weeks.","Compare against the success metrics in your brief."],
-deliver_next:["The next improvement you’d make.","Test plate lookup for motorbikes."],
-deliver_reflect:["What you’d carry into the next project.","Involve the call centre earlier; they knew the problems first."]};
+deliver_4:["The headline outcome and its evidence.","online bookings rose to 45%|4 weeks of analytics"],
+deliver_launch:["What you measure after launch, and what happened.","Online bookings 28% → 45% after 4 weeks.","Compare against the success metrics in your brief."],
+deliver_next:["The next improvement you’d make.","Test text message reminders."],
+deliver_reflect:["What you’d carry into the next project.","Involve the front desk earlier; they knew the problems first."]};
 const GI={brief:"Capture what you know before you start. You’ll come back and update this. You should come out with a clear goal and a way to measure it. Usually an hour or two.",discover:"Go wide. Learn about the people, the problem and the context before deciding anything. You should come out with evidence about what people do and struggle with. Usually 1–3 weeks.",define:"Narrow down. Turn what you learned into a clear problem worth solving. You should come out with an agreed problem statement. Usually 1 week.",develop:"Go wide again. Explore lots of ideas, prototype the best and test them with real people. You should come out with a tested solution. Usually 2–4 weeks.",deliver:"Narrow down. Finalise, hand over and measure. You should come out with a launched design and results. Usually 1–2 weeks, plus follow-up after launch."};
 const CI={discover:"Before moving on, check you’ve learned enough to define the problem.",define:"Make sure everyone agrees on the problem before you start designing. This is the most important sign-off.",develop:"Check your chosen solution has been tested with users, not just liked by the team.",deliver:"Confirm it’s launched, handed over and being measured."};
 Object.assign(H,{
 sec_plan:["Decide who you’ll talk to, and how, before you start."],
 sec_int:["Prepare your questions, then log every session."],
 sec_more:["Assumptions, people, competitors and findings."],
-plan_why:["Why these methods will answer your questions.","Analytics shows where people leave; interviews explain why.","Mix what people say with what they do."],
+plan_why:["Why these methods will answer your questions.","A survey shows how common a problem is; interviews explain why.","Mix what people say with what they do."],
 plan_when:["When the research happens.","Recruit in week 1, interview in week 2."],
-plan_who:["The people you need to learn from.","Car owners who got a quote in the last 3 months."],
+plan_who:["The people you need to learn from.","Dog owners who booked a groomer in the last 3 months."],
 plan_num:["How many people you need.","6, from one user group.","Plan for 5–8 per user group."],
-plan_where:["How you’ll reach them.","Research panel, community noticeboards."],
-plan_incentive:["What people get for their time.","$50 supermarket voucher.","Give it even if they stop early."],
-plan_screener:["3–6 questions to check people fit.","Have you had a car quote in the last 3 months?|Yes","Don’t reveal the answer you want."],
+plan_where:["How you’ll reach them.","Local dog groups online, the dog park."],
+plan_incentive:["What people get for their time.","$20 pet shop voucher.","Give it even if they stop early."],
+plan_screener:["3–6 questions to check people fit.","Have you booked a groomer in the last 3 months?|Yes","Don’t reveal the answer you want."],
 consent:["What each person agrees to before you start.","","NZ’s Privacy Act 2020 covers how personal information is collected, used, stored and disposed of. Never store names or contact details in this workbook."],
 plan_culture:["How you’ll respect people’s culture and language.","Allow time for introductions; whānau welcome to attend.","Think about tikanga and preferred language. Involve Māori and Pacific communities early, and ask what works."],
-guide_intro:["What you say to open the session.","Thanks for coming. We’re testing the form, not you.","Cover the purpose, recording and that they can stop."],
-guide_warm:["Easy questions to help people relax.","Tell me about your car."],
-guide_main:["Core questions under each research question.","Why people leave: Tell me about the last time you got a quote.","Ask open questions (“Tell me about the last time…”), not leading ones (“Would you like…?”)."],
+guide_intro:["What you say to open the session.","Thanks for coming. There are no wrong answers.","Cover the purpose, recording and that they can stop."],
+guide_warm:["Easy questions to help people relax.","Tell me about your dog."],
+guide_main:["Core questions under each research question.","How owners choose: Tell me about the last time you booked a groomer.","Ask open questions (“Tell me about the last time…”), not leading ones (“Would you like…?”)."],
 guide_wrap:["How you close the session.","Is there anything I should have asked?"],
 int_log:["One card for each interview.","","5–8 people per user group, 30–60 minutes each."]});
-const IH=[["Participant code","A code instead of a name.","P1","Never use real names."],["Date","When you spoke."],["Method","How you met."],["Length","How long it ran.","45 minutes"],["Participant type","Their user group.","Renewing car owner","Describe the group, not the person."],["Key quotes","Their exact words.","“I just want a number first.”","Put your best quote on the first line."],["Pain points","What frustrates or blocks them.","Can’t find the model code"],["Goals","What they’re trying to achieve.","Compare prices quickly"],["Behaviours","What they actually do.","Checks three insurers on a phone","Past actions tell you more than promises."],["Surprises","What you didn’t expect.","Rang instead of finishing"],["Recording or notes link","Where the full record is kept.","https://…","Link only to storage with restricted access."]];
+const IH=[["Participant code","A code instead of a name.","P1","Never use real names."],["Date","When you spoke."],["Method","How you met."],["Length","How long it ran.","45 minutes"],["Participant type","Their user group.","First-time dog owner","Describe the group, not the person."],["Key quotes","Their exact words.","“I just want to see a free time.”","Put your best quote on the first line."],["Pain points","What frustrates or blocks them.","Nobody answers the phone"],["Goals","What they’re trying to achieve.","Book in under a minute"],["Behaviours","What they actually do.","Messages three groomers at once","Past actions tell you more than promises."],["Surprises","What you didn’t expect.","Chose by photos, not price"],["Recording or notes link","Where the full record is kept.","https://…","Link only to storage with restricted access."]];
 const say=m=>$("status").textContent=m;
 const rows=k=>{const v=cur.fields[k];return Array.isArray(v)?v:v?[{0:v}]:[]};
 const filled=v=>Array.isArray(v)?v.some(o=>Object.values(o).some(x=>x.trim())):!!(v||"").trim();
 const when=d=>{const x=new Date(d);return `${x.getDate()} ${M[x.getMonth()]} ${x.getFullYear()}, ${x.toLocaleTimeString("en-NZ",{hour:"numeric",minute:"2-digit"})}`};
 
 const subs=f=>f[0]=="s"?f[3].split("___").slice(1).map((_,j)=>f[1]+"_"+j):[f[1]];
-const keys=g=>g.f.filter(f=>f[0]!="h"&&f[0]!="f"&&f[1]!="plan_culture").flatMap(subs),ALL=S.flatMap(keys);
+const keys=(g,lean)=>g.f.filter(f=>f[0]!="h"&&f[0]!="f"&&f[1]!="plan_culture"&&(!lean||LEAN.has(f[1]))).flatMap(subs),allKeys=lean=>S.flatMap(g=>keys(g,lean));
 const pct=(f,l)=>Math.round(100*l.filter(k=>filled(f[k])).length/l.length);
+// The short version: the fields that stay when a project is set to essentials only
+const LEAN=new Set(["brief_name","brief_ask","define_success","discover_0","discover_questions","discover_methods","consent_told","consent_record","consent_data","consent_stop","discover_findings","discover_pains","define_insights","define_2","define_3","develop_ideas","develop_2","develop_tasks","deliver_results","deliver_changes","deliver_solution","a11y_contrast","a11y_focus","a11y_labels","a11y_target","deliver_4","deliver_next"]);
 const passed=(f,g)=>g.ck.every((_,j)=>f[`ck_${g.id}_${j}`]);
 const state=f=>S.slice(1).every(g=>passed(f,g))?"Done":Object.values(f).some(filled)?"In progress":"Not started";
 function figma(u){
@@ -991,7 +997,7 @@ function help(k,l,hint=""){
 }
 const lab=(label,h)=>`<div class="lab">${label}${h.btn}</div>${h.body}`;
 function field([type,k,l,x,h]){
-  if(type=="f")return `<div class="group full">${lab(`<label for="${k}">${l}</label>`,help(k,l,"A link to this work in Figma. In Figma, use Share, then Copy link."))}<input type="url" id="${k}" data-k="${k}"><div class="print"></div><div data-card="${k}"></div></div>`;
+  if(type=="f")return `<div class="group full">${lab(`<label for="${k}">${l} <span class="opt">(optional)</span></label>`,help(k,l,"A link to this work in Figma. In Figma, use Share, then Copy link."))}<input type="url" id="${k}" data-k="${k}"><div class="print"></div><div data-card="${k}"></div></div>`;
   if(type=="c")return `<label class="check full"><input type="checkbox" data-k="${k}"><span>${l}</span></label>`;
   if(type=="s"){let n=0;return `<div class="group sentence full">${lab(`<span>${l}</span>`,help(k,l))}<div class="madlib">`+x.replace(/___/g,()=>`<textarea rows="1" data-k="${k}_${n++}" aria-label="${l}, blank ${n}"></textarea><span class="print"></span>`)+`</div></div>`}
   if(type=="r")return `<div class="group full" role="group" aria-label="${l}">${lab(`<span>${l}</span>`,help(k,l,h))}<div data-rows="${k}" data-cols="${x}"></div><button type="button" class="add" data-add="${k}">${k=="int_log"?"Add interview":"Add row"}</button></div>`;
@@ -1010,7 +1016,7 @@ function stage(g){
     b.fields.push(field(f));
   });
   let out=blocks.map((b,n)=>`<div class="block" id="b-${g.id}-${n}" data-title="${b.title}"><div class="bhead"><h3 tabindex="-1">${b.title}</h3>${b.head}</div>${b.body}<div class="fields">${b.fields.join("")}</div></div>`).join("");
-  if(g.ck)out+=`<div class="block cp" id="b-${g.id}-cp" data-title="Checkpoint"><div class="bhead"><h3 tabindex="-1">${g.name} checkpoint</h3></div><p class="help">${CI[g.id]}</p><div class="fields">${g.ck.map((q,j)=>field(c(`ck_${g.id}_${j}`,q))).join("")}<div class="group"><label class="lab" for="ck_${g.id}_who">Who agreed</label><input class="m" id="ck_${g.id}_who" data-k="ck_${g.id}_who"><div class="print"></div></div><div class="group"><label class="lab" for="ck_${g.id}_when">When</label><input type="date" id="ck_${g.id}_when" data-k="ck_${g.id}_when"><span class="d"></span></div>${field(t(`ck_${g.id}_open`,"Open questions"))}</div><div class="act"><span class="note"></span><button type="button" class="stagebtn complete"></button></div></div>`;
+  if(g.ck)out+=`<div class="block cp" id="b-${g.id}-cp" data-title="Checkpoint"><div class="bhead"><h3 tabindex="-1">${g.name} checkpoint</h3></div><p class="help">${CI[g.id]}</p><div class="fields">${g.ck.map((q,j)=>field(c(`ck_${g.id}_${j}`,q))).join("")}<div class="group"><label class="lab" for="ck_${g.id}_who">Who agreed</label><input class="m" id="ck_${g.id}_who" data-k="ck_${g.id}_who"><div class="print"></div></div><div class="group"><label class="lab" for="ck_${g.id}_when">When</label><input type="date" id="ck_${g.id}_when" data-k="ck_${g.id}_when"><span class="d"></span></div>${field(t(`ck_${g.id}_open`,"Open questions"))}</div><div class="act"><span class="note" role="status"></span><button type="button" class="stagebtn complete"></button></div></div>`;
   if(g.id=="deliver")out+=`<div class="finale">${finaleMark}<div><h3>Final presentation</h3><p>Up to 10 slides from your answers, plus your pictures.</p></div><div class="bar"><button type="button" id="present">Present final presentation →</button><button type="button" id="slidespdf">Download slides (PDF)</button></div></div>`;
   const methods=g.m?`<div class="methods"><span>Methods</span>${g.m.map(m=>{const i=m.indexOf(":"),d=m.slice(i+1).trim();return `<details><summary>${m.slice(0,i)}</summary><p>${d[0].toUpperCase()+d.slice(1)}</p></details>`}).join("")}</div>`:"";
   return `<section id="${g.id}" class="hue" role="tabpanel" aria-labelledby="tab-${g.id}" tabindex="-1" style="--s:var(--ui-${g.id})"><header class="stagehead"><h2 tabindex="-1">${g.name}</h2><p class="pills"><span class="pill" data-pc="${g.id}"></span>${g.ck?`<span class="pill" data-cpstat="${g.id}"></span>`:""}</p><p class="lead help">${GI[g.id]}</p>${methods}</header>${out}</section>`;
@@ -1076,17 +1082,17 @@ function toc(){
   if(!cur||!cur.tab)return;
   const ul=$("toc");
   if(allView){
-    ul.innerHTML=S.map(g=>{const p=pct(cur.fields,keys(g)),s=p==0?0:p==100?2:1;return `<li class="hue" style="--s:var(--ui-${g.id})"><button type="button" data-to="${g.id}">${dot(s)}<span>${g.name}</span><span class="n">${p}%</span></button></li>`}).join("");
+    ul.innerHTML=S.map(g=>{const p=pct(cur.fields,keys(g,cur.lean)),s=p==0?0:p==100?2:1;return `<li class="hue" style="--s:var(--ui-${g.id})"><button type="button" data-to="${g.id}">${dot(s)}<span>${g.name}</span><span class="n">${p}%</span></button></li>`}).join("");
     return;
   }
-  ul.innerHTML=[...$(cur.tab).querySelectorAll(":scope>.block")].map(el=>{const [s,n]=sectionState(el);return `<li class="hue" style="--s:var(--ui-${cur.tab})"><button type="button" data-to="${el.id}">${dot(s)}<span>${el.dataset.title}</span>${said(s)}<span class="n">${n}</span></button></li>`}).join("");
+  ul.innerHTML=[...$(cur.tab).querySelectorAll(":scope>.block:not([hidden])")].map(el=>{const [s,n]=sectionState(el);return `<li class="hue" style="--s:var(--ui-${cur.tab})"><button type="button" data-to="${el.id}">${dot(s)}<span>${el.dataset.title}</span>${said(s)}<span class="n">${n}</span></button></li>`}).join("");
   spy();
 }
 let pinned="",spying=0;
 function spy(){
   if(allView||!cur||!cur.tab)return;
   const limit=Math.max($("map").getBoundingClientRect().bottom+120,innerHeight*.45);
-  const blocks=[...$(cur.tab).querySelectorAll(":scope>.block")];
+  const blocks=[...$(cur.tab).querySelectorAll(":scope>.block:not([hidden])")];
   let on=blocks[0];
   blocks.forEach(b=>{if(b.getBoundingClientRect().top<limit)on=b});
   const id=pinned&&blocks.some(b=>b.id==pinned)?pinned:on?.id;
@@ -1103,7 +1109,7 @@ $("toc").onclick=e=>{
 /* ---------- Showing what's in the project ---------- */
 function paint(){
   S.forEach((g,n)=>{
-    const p=pct(cur.fields,keys(g)),ok=g.ck?passed(cur.fields,g):p==100,b=$("tab-"+g.id),name=n?g.name:"Brief";
+    const p=pct(cur.fields,keys(g,cur.lean)),ok=g.ck?passed(cur.fields,g):p==100,b=$("tab-"+g.id),name=n?g.name:"Brief";
     b.querySelector(".level").style.transform=`scaleX(${p/100})`;
     b.querySelector("b").textContent=(ok&&n?"✓ ":"")+name;
     b.querySelector("small").textContent=p+"%";
@@ -1112,10 +1118,11 @@ function paint(){
     if(!g.ck)return;
     const done=g.ck.filter((_,j)=>cur.fields[`ck_${g.id}_${j}`]).length,pill=form.querySelector(`[data-cpstat="${g.id}"]`),act=$(g.id).querySelector(".act"),btn=act.querySelector(".complete");
     pill.textContent=done==g.ck.length?"✓ Signed off":`Checkpoint ${done} of ${g.ck.length}`;pill.classList.toggle("done",done==g.ck.length);
-    act.querySelector(".note").textContent=`${done} of ${g.ck.length} checks done`;
+    act.querySelector(".note").textContent=`${done} of ${g.ck.length} checks done${done==g.ck.length&&!p?", but nothing is written in this stage yet":""}`;
     btn.textContent=done==g.ck.length?`✓ ${g.name} complete`:`Mark ${g.name} complete ◆`;
   });
-  $("overall").innerHTML=`<b>${pct(cur.fields,ALL)}%</b><span>of the whole project filled. ${state(cur.fields)}.</span>`;
+  const whole=pct(cur.fields,allKeys(cur.lean)),left=S.slice(1).filter(g=>!passed(cur.fields,g)).length;
+  $("overall").innerHTML=`<b>${whole}%</b><span>of the ${cur.lean?"short version":"whole project"} filled. ${whole==100&&left?`${left} checkpoint${left==1?"":"s"} left to sign off`:state(cur.fields)}.</span>`;
   const name=cur.fields.brief_name||"Untitled project";
   $("pname").textContent=name;$("projects").title="Projects. You’re in: "+name;
   $("ptitle").textContent=name;
@@ -1133,16 +1140,16 @@ function status(){
   b.textContent=cur.backed?`Last backed up ${when(cur.backed)}.${warn?" That’s over 7 days ago, so save a fresh copy.":""}`:warn?"This project has never been backed up. Save a copy to a file.":"";
   $("tofile").classList.toggle("due",warn&&!linked);
 }
-const mini=f=>`<svg class="mini" viewBox="0 0 96 32" aria-hidden="true">${S.slice(1).map((g,n)=>`<polygon points="${PTS[n]}" style="stroke:var(--ui-${g.id});fill:var(--ui-${g.id});fill-opacity:${passed(f,g)?1:(.06+.0038*pct(f,keys(g))).toFixed(2)}"/>`).join("")}</svg>`;
+const mini=(f,lean)=>`<svg class="mini" viewBox="0 0 96 32" aria-hidden="true">${S.slice(1).map((g,n)=>`<polygon points="${PTS[n]}" style="stroke:var(--ui-${g.id});fill:var(--ui-${g.id});fill-opacity:${passed(f,g)?1:(.06+.0038*pct(f,keys(g,lean))).toFixed(2)}"/>`).join("")}</svg>`;
 const PTS=["1,16 22,2 22,30","24,2 46,16 24,30","50,16 71,2 71,30","73,2 95,16 73,30"];
 function list(){
   const q=$("find").value.trim().toLowerCase();
   const found=Object.values(projects).filter(p=>`${p.fields.brief_name||""} ${p.fields.brief_client||""}`.toLowerCase().includes(q)).map(p=>{
-    const li=document.createElement("li"),b=make2("button",{type:"button",innerHTML:mini(p.fields)+"<span><b></b><small></small><small></small></span>"});
+    const li=document.createElement("li"),b=make2("button",{type:"button",innerHTML:mini(p.fields,p.lean)+"<span><b></b><small></small><small></small></span>"});
     const now=S.slice(1).find(g=>!passed(p.fields,g)),[client,where]=b.querySelectorAll("small");
     b.querySelector("b").textContent=p.fields.brief_name||"Untitled project";
     client.textContent=p.fields.brief_client||"No client";
-    where.textContent=`${state(p.fields)}, ${pct(p.fields,ALL)}% filled. ${now?`Current stage: ${now.name}.`:"All stages signed off."}`;
+    where.textContent=`${state(p.fields)}, ${pct(p.fields,allKeys(p.lean))}% filled. ${now?`Current stage: ${now.name}.`:"All stages signed off."}`;
     b.setAttribute("aria-current",p.id==cur.id);
     b.onclick=()=>{show(p);$("projectsdlg").close()};
     li.append(b);return li;
@@ -1268,6 +1275,21 @@ function applyGuide(){
     if(on&&$("what-"+key))e.setAttribute("aria-describedby","what-"+key);else e.removeAttribute("aria-describedby");
   });
 }
+// Hide everything but the essentials. A field with something in it always stays in view.
+const LEANTIME={brief:"Usually 15 minutes.",discover:"Usually 1–3 days. Five short calls or a quick survey is enough to start.",define:"Usually an hour or two.",develop:"Usually 2–5 days. A paper sketch and a few people you know can count as a test.",deliver:"Usually 1–2 days, plus a check after launch."};
+function applyLean(){
+  const lean=!!cur.lean;$("lean").checked=lean;
+  S.forEach(g=>{
+    g.f.forEach(f=>{
+      if(f[0]=="h")return;
+      const el=form.querySelector(`[data-k="${subs(f)[0]}"],[data-rows="${f[1]}"]`).closest(".group,.check");
+      el.hidden=lean&&!LEAN.has(f[1])&&!subs(f).some(k=>filled(cur.fields[k]));
+    });
+    $(g.id).querySelectorAll(":scope>.block:not(.cp)").forEach(b=>b.hidden=lean&&!b.querySelector(".fields>:not([hidden])")&&!b.querySelector(".shots>*"));
+    $(g.id).querySelector(".stagehead .lead").textContent=lean?GI[g.id].replace(/Usually .*$/,LEANTIME[g.id]):GI[g.id];
+  });
+}
+$("lean").onchange=e=>{cur.lean=e.target.checked?1:0;applyLean();view(allView?"all":cur.tab);paint();save(cur)};
 $("guide").onchange=e=>{cur.guide=e.target.checked?1:0;form.querySelectorAll("[data-rows]").forEach(draw);applyGuide();save(cur)};
 $("gotit").onclick=()=>{cur.intro=0;applyGuide();save(cur);$("guide").focus()};
 $("glossary").querySelector("dl").innerHTML=[["Double Diamond","A design process that widens then narrows twice: first on the problem, then on the solution."],["Stakeholder","Anyone who can influence the work or is affected by it."],["Persona","A research-based description of a type of user."],["Jobs-to-be-done","What someone is trying to achieve when they use a product."],["Affinity map","Notes grouped by similarity to reveal themes."],["Insight","An explanation of why people behave as they do, backed by evidence."],["Journey map","A picture of a user’s steps, thoughts and feelings over time."],["How might we","A problem phrased as an open question to spark ideas."],["User flow","The path through screens to complete a task."],["Wireframe","A simple layout sketch of a screen without visual styling."],["Prototype","A testable model of a design."],["Fidelity","How close a prototype is to the finished product."],["Usability test","Watching people try tasks to find where they struggle."],["WCAG","Web Content Accessibility Guidelines, the standard for accessible web content."],["Handoff","Giving developers what they need to build the design."],["KPI","Key performance indicator: a number that tracks success."]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("");
@@ -1317,7 +1339,7 @@ form.addEventListener("click",e=>{
 });
 S.slice(1).forEach(g=>{
   const btn=$(g.id).querySelector(".complete");
-  btn.onclick=()=>{const open=[...btn.closest(".cp").querySelectorAll("input[type=checkbox]")].filter(c=>!c.checked);if(open.length)sure(btn,`Mark ${g.name} complete ◆`,()=>open.forEach(c=>{c.checked=true;c.dispatchEvent(new Event("input",{bubbles:true}))}))};
+  btn.onclick=()=>{const open=[...btn.closest(".cp").querySelectorAll("input[type=checkbox]")].filter(c=>!c.checked);if(!open.length)return;btn.closest(".act").querySelector(".note").textContent=`Tick the ${open.length==1?"last check":open.length+" checks"} above first, once ${open.length==1?"it’s":"they’re"} true.`;open[0].focus()};
 });
 form.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.tagName=="TEXTAREA"&&e.target.closest(".madlib"))e.preventDefault();if(e.key!="Escape")return;const b=e.target.closest(".group")?.querySelector(".i[aria-expanded=true]");if(b){b.click();b.focus()}});
 
@@ -1333,7 +1355,7 @@ function show(p){
   try{localStorage.setItem(LAST,p.id)}catch(e){}
   form.querySelectorAll("[data-k]").forEach(e=>{const v=p.fields[e.dataset.k]||"";if(e.type=="checkbox")e.checked=!!v;else e.value=v;mirror(e)});
   form.querySelectorAll("[data-rows]").forEach(draw);
-  drawPics();$("plan").hidden=true;applyGuide();openTab();paint();status();
+  drawPics();$("plan").hidden=true;applyGuide();applyLean();openTab();paint();status();
 }
 $("projects").onclick=()=>{list();$("projectsdlg").showModal()};
 $("figmabtn").onclick=()=>$("figmadlg").showModal();
@@ -1343,7 +1365,7 @@ $("dup").onclick=()=>{
   const f=JSON.parse(JSON.stringify(cur.fields));
   Object.keys(f).forEach(k=>k.startsWith("ck_")&&delete f[k]);
   f.brief_name=(f.brief_name||"Untitled project")+" (copy)";
-  const p={...blank(),fields:f,dirty:1};$("find").value="";show(p);save(p);$("projectsdlg").close();
+  const p={...blank(),fields:f,dirty:1,...(cur.lean&&{lean:1})};$("find").value="";show(p);save(p);$("projectsdlg").close();
 };
 $("del").onclick=()=>sure($("del"),"Delete project",()=>{
   delete projects[cur.id];show(pick());persist();queueFile();say("Project deleted.");
@@ -1463,7 +1485,7 @@ function load(text){
     if(mine&&!newer)updated++;else added++;
     const keep=pictures||(mine&&!newer?mine.pictures:null); // an old file never removes your pictures
     if(mine&&!newer)replaced.push(...pics(mine).map(x=>x.id));
-    projects[id]={id,fields,saved:p.saved||Date.now(),backed:Date.now(),guide:p.guide??1,intro:0,tab:p.tab,...(keep&&{pictures:keep})};
+    projects[id]={id,fields,saved:p.saved||Date.now(),backed:Date.now(),guide:p.guide??1,...(p.lean&&{lean:1}),intro:0,tab:p.tab,...(keep&&{pictures:keep})};
     top=top||projects[id];
   });
   show(top||pick());persist();queueFile();dropData(replaced);
@@ -1472,6 +1494,9 @@ function load(text){
   return true;
 }
 $("openfile").onclick=$("openfile2").onclick=$("firstopen").onclick=()=>$("openinput").click();
+$("firstnew").onclick=()=>{$("first").close();$("brief_name").focus()};
+$("firstlean").onclick=()=>{$("first").close();$("lean").click();$("brief_name").focus()};
+$("firstsample").onclick=()=>{$("first").close();$("sample").click()};
 $("openinput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const text=await f.text();await picturesReady;if(load(text)){$("first").close();$("projectsdlg").close()}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&linked)writeFile()});
 addEventListener("storage",e=>{if(e.key!=KEY||!e.newValue)return;try{projects=JSON.parse(e.newValue)}catch(x){return}show(projects[cur.id]||pick())});
@@ -1667,7 +1692,7 @@ const content=p=>canon(p.fields)+picKey(p.pictures); // what makes two copies of
 const folderOf=path=>path.slice(0,path.lastIndexOf("/"));
 const pictureFile=x=>`${folderOf(SLOTS[x.at][0])}/${x.name}.${x.ext}`;
 // A project as it's written to a file. "slim" leaves the images out.
-const record=(p,slim)=>({id:p.id,fields:p.fields,saved:p.saved,guide:p.guide,tab:p.tab,
+const record=(p,slim)=>({id:p.id,fields:p.fields,saved:p.saved,guide:p.guide,tab:p.tab,...(p.lean&&{lean:1}),
   ...(p.pictures&&{pictures:p.pictures.map(x=>slim?{...x,file:pictureFile(x)}:{...x,src:DATA.get(x.id)})})});
 // Pictures from a file you open: each one is checked before it's trusted
 function takePictures(list){
@@ -1906,9 +1931,9 @@ function readme(name){
   const f=cur.fields,now=S.slice(1).find(g=>!passed(f,g)),set=k=>one(val(k))||"not set",links=everyLink();
   const signed=g=>{const who=one(val(`ck_${g.id}_who`)),date=val(`ck_${g.id}_when`);return passed(f,g)?["Yes",who&&"by "+who,date].filter(Boolean).join(", "):"Not yet"};
   return [`# ${name}`,
-    [`- Client: ${set("brief_client")}`,`- My role: ${set("brief_role")}`,`- Dates: ${set("brief_when")}`,`- Current stage: ${now?now.name:"all stages signed off"}`,`- Progress: ${pct(f,ALL)}% filled in`,`- Last edited: ${cur.saved?ymd(new Date(cur.saved)):"not yet"}`].join("\n"),
+    [`- Client: ${set("brief_client")}`,`- My role: ${set("brief_role")}`,`- Dates: ${set("brief_when")}`,`- Current stage: ${now?now.name:"all stages signed off"}`,`- Progress: ${pct(f,allKeys(cur.lean))}% filled in`,`- Last edited: ${cur.saved?ymd(new Date(cur.saved)):"not yet"}`].join("\n"),
     "## Progress by stage",
-    ["| Stage | Filled in | Signed off |","| --- | --- | --- |",...S.slice(1).map(g=>`| ${g.name} | ${pct(f,keys(g))}% | ${signed(g).replace(/\|/g,"/")} |`)].join("\n"),
+    ["| Stage | Filled in | Signed off |","| --- | --- | --- |",...S.slice(1).map(g=>`| ${g.name} | ${pct(f,keys(g,cur.lean))}% | ${signed(g).replace(/\|/g,"/")} |`)].join("\n"),
     "## Links",
     ["Figma","Prototypes","Recordings","Other links"].flatMap(k=>{const l=links.filter(x=>x.kind==k);return l.length?[`### ${k}\n\n${l.map(x=>"- "+linkText(x.url,x.where)).join("\n")}`]:[]}).join("\n\n")||"No links yet.",
     "## Folders",GUIDE,
